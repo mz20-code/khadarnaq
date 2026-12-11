@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05070d">
+<title>خلف عيون العنكبوت · رفيق القارئ</title>
+<meta name="description" content="رفيق القارئ للجزء الأول من سلسلة الخدرنق. كلّ ما تخلّص فصل، بينفتحلك شي جديد.">
+<meta property="og:title" content="خلف عيون العنكبوت · رفيق القارئ">
+<meta property="og:description" content="الجزء الأول من سلسلة الخدرنق. وجوه وملفّات بتنفتح فصل بفصل.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/cover-s.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{var s=JSON.parse(localStorage.getItem("khd-part1")||"null");if(s&&s.theme==="paper")document.documentElement.setAttribute("data-theme","paper")}catch(e){}</script>
+</head>
+<body>
+<div class="bgart"></div><img class="web" src="img/web.svg" alt="">
+<div class="wrap">
+  <header class="top">
+    <div class="row">
+      <a href="./"><img src="img/cover-s.jpg" alt="غلاف الكتاب"></a>
+      <div class="ttl"><b class="gold title">خلف عيون العنكبوت</b><span id="progTxt"></span></div>
+      <button class="iconbtn" id="sndBtn" aria-label="صوت الأجواء">🌧</button>
+      <button class="iconbtn" id="setBtn" aria-label="الإعدادات">⚙︎</button>
+    </div>
+    <div class="prog"><i id="progBar"></i></div>
+  </header>
+  <main>
+    <section class="sec" id="sec-ch"><h2 class="sh gold title">الفصول</h2><p class="sub muted">بس خلّص فصل، اكبس الزرّ. ما بينفتح شي قبل وقتو.</p><div id="chList"></div></section>
+    <section class="sec" id="sec-people"><h2 class="sh gold title">الوجوه</h2><p class="sub muted" id="pSub"></p><div class="grid" id="pGrid"></div></section>
+    <section class="sec" id="sec-files"><h2 class="sh gold title">الملفّات</h2><p class="sub muted">أوراق وأدلّة، كلّ وحدة بوقتها.</p><div id="fList"></div></section>
+    <section class="sec" id="sec-q"><h2 class="sh gold title">الأسئلة</h2><p class="sub muted" id="qSub"></p><div id="qList"></div></section>
+    <section class="sec" id="sec-black"><div id="blackBox"></div></section>
+    <footer>سلسلة الخَدَرْنَق · الجزء الأول<br>— محمد علي زيدان · <a id="igLink" target="_blank" rel="noopener">إنستغرام</a></footer>
+  </main>
+</div>
+<nav class="tabs">
+  <button data-tab="ch"><span class="ic">📖</span>الفصول<span class="dot"></span></button>
+  <button data-tab="people"><span class="ic">♟&#xFE0E;</span>الوجوه<span class="dot"></span></button>
+  <button data-tab="files"><span class="ic">🗂</span>الملفّات<span class="dot"></span></button>
+  <button data-tab="q"><span class="ic">؟</span>الأسئلة<span class="dot"></span></button>
+  <button data-tab="black"><span class="ic">⬛</span>الملف الأسود<span class="dot"></span></button>
+</nav>
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<div class="flash" id="flash"></div>
+<div class="toast" id="toast"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
