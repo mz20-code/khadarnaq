@@ -78,34 +78,51 @@ function renderChapters(){
   var b=$("#doneBtn");if(b)b.onclick=advance;
 }
 
+function bars(b){
+  var lab=["الخطر","الثقة","الغموض"],h='<div class="cvbars">';
+  b.forEach(function(v,i){if(!v&&i!==2&&b[0]===0&&b[1]===0)v=0;var w=v?v*20:0;h+='<div class="cb"><span>'+lab[i]+'</span><i><b style="width:'+(v?w:4)+'%"'+(v?'':' class="unk"')+'></b></i><em>'+(v?n2a(v)+"/٥":"؟")+'</em></div>'});
+  return h+'</div>';
+}
 function renderPeople(){
-  var h="",lockedMajor=[];
+  var h="",locked=[];
   D.p.forEach(function(p,idx){
-    var fa=firstAt(p);
+    var fa=firstAt(p),cv=p.cv;
     if(fa<=S.r){
       var fresh=p.L.some(function(l){return isNew(l.a)});
       var nw=fresh?(fa>S.prev?"جديد":"تحديث"):"";
-      h+='<div class="pc'+(p.m?" minor":"")+'" data-p="'+idx+'">'+(nw?'<span class="nw">'+nw+'</span>':"")+'<div class="pz">'+(p.c==="?"?"؟":p.c+"︎")+'</div><b>'+esc(p.n)+'</b><small>'+esc(p.g)+'</small></div>';
-    }else if(!p.m){lockedMajor.push(fa)}
+      h+='<div class="idc" data-p="'+idx+'">'+(nw?'<span class="nw">'+nw+'</span>':"")+
+        '<div class="idh"><span>ملفّ رقم '+cv.no+'</span><span class="cf">سرّي</span></div>'+
+        '<div class="idb"><div class="ph"><i>'+(p.c==="?"?"؟":p.c+"︎")+'</i></div><div class="idt"><b>'+esc(p.n)+'</b><small>'+esc(cv.job!=="؟"?cv.job:p.g)+'</small></div></div>'+
+        '<div class="mini">'+cv.bars.map(function(v,i){return '<i class="m'+i+'"><b style="width:'+(v?v*20:6)+'%"></b></i>'}).join("")+'</div></div>';
+    }else locked.push(fa);
   });
-  lockedMajor.sort(function(a,b){return a-b});
-  lockedMajor.forEach(function(fa){
-    h+='<div class="pc lock"><div class="pz">؟</div><b>…</b><small>'+inN(fa)+'</small></div>';
+  locked.sort(function(a,b){return a-b});
+  locked.forEach(function(fa){
+    h+='<div class="idc lock"><div class="idh"><span>ملفّ مختوم</span><span class="cf">؟</span></div><div class="idb"><div class="ph"><i>؟</i></div><div class="idt"><b><span class="redact" style="width:70%"></span></b><small>'+inN(fa)+'</small></div></div></div>';
   });
-  $("#pGrid").innerHTML=h||'<p class="muted">بعد ما في حدا. اقلب الصفحة الأولى.</p>';
+  $("#pGrid").innerHTML=h;
   Array.prototype.forEach.call(document.querySelectorAll("[data-p]"),function(el){el.onclick=function(){openPerson(+el.getAttribute("data-p"))}});
   var cnt=D.p.filter(function(p){return firstAt(p)<=S.r}).length;
-  $("#pSub").textContent=cnt?("عرفت "+plural(cnt,"وجه واحد","وجهين","وجوه","وجه")+" لهلّق. كلّ وجه بيكبر ملفّو مع الفصول."):"الوجوه بتظهر وحدة وحدة.";
+  $("#pSub").textContent=cnt?("فتحت "+plural(cnt,"ملفّ واحد","ملفّين","ملفّات","ملفّ")+" من "+n2a(D.p.length)+". كلّ ملفّ بيكبر مع الفصول."):"الملفّات بتنفتح وحدة وحدة مع القراءة.";
 }
 
 function openPerson(i){
-  var p=D.p[i];
-  var h='<button class="iconbtn x" data-close>✕</button><div class="pz" style="font-size:2.6em;color:var(--silver);text-shadow:0 0 18px #ff4a2466">'+(p.c==="?"?"؟":p.c+"︎")+'</div><h3 class="gold title">'+esc(p.n)+'</h3><span class="pill">'+esc(p.g)+'</span>';
-  visibleLayers(p).forEach(function(l){
-    h+='<div class="lay2'+(isNew(l.a)?" fresh":"")+'"><small>'+chLabel(l.a)+(isNew(l.a)?" · جديد":"")+'</small>'+esc(l.t)+'</div>';
-  });
+  var p=D.p[i],cv=p.cv;
+  var row=function(k,v){return v&&v!=="—"?'<div class="cvr"><span>'+k+'</span><b>'+esc(v)+'</b></div>':''};
+  var h='<button class="iconbtn x" data-close>✕</button><div class="cv">'+
+   '<div class="cvtop"><div class="ph big"><i>'+(p.c==="?"?"؟":p.c+"︎")+'</i><span class="scan"></span></div>'+
+   '<div><span class="cvno">ملفّ رقم '+cv.no+'</span><h3 class="gold title">'+esc(p.n)+'</h3><span class="pill">'+esc(p.g)+'</span></div><span class="stampx">سرّي</span></div>'+
+   '<div class="cvrows">'+row("العمر",cv.age)+row("الشغل",cv.job)+row("المكان",cv.place)+row("أوّل ظهور",chLabel(firstAt(p)))+'</div>'+
+   '<div class="cvlab">صفات</div><div class="chips">'+cv.traits.map(function(t){return '<span>'+esc(t)+'</span>'}).join("")+'</div>'+
+   '<div class="cvlab">قراءة الملفّ</div>'+bars(cv.bars);
+  if(cv.q&&cv.q[0]<=S.r)h+='<blockquote class="cvq">«'+esc(cv.q[1])+'»</blockquote>';
+  else if(cv.q)h+='<blockquote class="cvq lk">جملة مختومة · بتنفتح '+inN(cv.q[0])+'</blockquote>';
+  h+='<div class="cvsec"><span>شو بيخبّي؟</span>'+esc(cv.sec)+'</div>';
+  h+='<div class="cvlab">سجلّ الملفّ</div><div class="tl">';
+  visibleLayers(p).forEach(function(l){h+='<div class="tli'+(isNew(l.a)?" fresh":"")+'"><small>'+chLabel(l.a)+(isNew(l.a)?" · جديد":"")+'</small>'+esc(l.t)+'</div>'});
   var more=p.L.filter(function(l){return l.a>S.r}).length;
-  if(more)h+='<p class="muted small">في بعد '+(more>1?"سطور":"سطر")+' بملفّو… مختوم لقدّام.</p>';
+  if(more)h+='<div class="tli lk"><small>مختوم</small><span class="redact" style="width:80%"></span></div>';
+  h+='</div></div>';
   sheet(h);
 }
 
