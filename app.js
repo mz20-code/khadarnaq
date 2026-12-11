@@ -34,8 +34,8 @@ function days(){return Math.max(1,Math.floor((Date.now()-S.start)/864e5)+1)}
 function applyPrefs(){
   document.documentElement.style.setProperty("--fs",S.fs);
   document.documentElement.setAttribute("data-theme",S.theme==="paper"?"paper":"dark");
-  var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=S.theme==="paper"?"#efe6d4":"#05070d";
-  $("#sndBtn").classList.toggle("on",!!S.snd);
+  var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=S.theme==="paper"?"#efe6d4":"#070202";
+  
 }
 
 /* ---------- render ---------- */
@@ -100,7 +100,7 @@ function renderPeople(){
 
 function openPerson(i){
   var p=D.p[i];
-  var h='<button class="iconbtn x" data-close>✕</button><div class="pz" style="font-size:2.6em;color:var(--silver);text-shadow:0 0 18px #5a8dff66">'+(p.c==="?"?"؟":p.c+"︎")+'</div><h3 class="gold title">'+esc(p.n)+'</h3><span class="pill">'+esc(p.g)+'</span>';
+  var h='<button class="iconbtn x" data-close>✕</button><div class="pz" style="font-size:2.6em;color:var(--silver);text-shadow:0 0 18px #ff4a2466">'+(p.c==="?"?"؟":p.c+"︎")+'</div><h3 class="gold title">'+esc(p.n)+'</h3><span class="pill">'+esc(p.g)+'</span>';
   visibleLayers(p).forEach(function(l){
     h+='<div class="lay2'+(isNew(l.a)?" fresh":"")+'"><small>'+chLabel(l.a)+(isNew(l.a)?" · جديد":"")+'</small>'+esc(l.t)+'</div>';
   });
@@ -227,7 +227,7 @@ function showUnlock(from,to){
   else h+='<button class="btn" data-close>كمّل القراءة</button>';
   h+='</div>';
   sheet(h);flash();buzz([40,30,80]);
-  if(S.snd)Sound.thump();
+  
 }
 
 /* ---------- sheet / overlay ---------- */
@@ -262,8 +262,6 @@ function settings(){
   var h='<button class="iconbtn x" data-close>✕</button><h3 class="gold title">الإعدادات</h3>'+
   '<div class="row2"><span>حجم الخطّ</span><div class="seg"><button id="fsM">أ−</button><button id="fsP">أ+</button></div></div>'+
   '<div class="row2"><span>الشكل</span><div class="seg"><button id="thD" class="'+(S.theme!=="paper"?"on":"")+'">عتمة</button><button id="thP" class="'+(S.theme==="paper"?"on":"")+'">ورق</button></div></div>'+
-  '<div class="row2"><span>صوت الأجواء</span><div class="seg"><button id="sOff" class="'+(!S.snd?"on":"")+'">طافي</button><button id="sOn" class="'+(S.snd?"on":"")+'">شغّال</button></div></div>'+
-  '<p class="small muted">صوت مطر وعتمة بيتولّد على تلفونك، بلا موسيقى ولا تحميل.</p>'+
   '<div class="row2"><span>وين وصلت</span><button class="btn ghost" id="chg">غيّر الفصل</button></div>'+
   '<div class="row2"><span>الصفحة</span><button class="btn ghost" id="shr">شارك الرابط</button></div>'+
   '<p class="small muted" style="margin-top:18px">كلّ شي محفوظ على تلفونك بس. ما في حساب ولا تسجيل.</p>';
@@ -272,8 +270,6 @@ function settings(){
   $("#fsP").onclick=function(){S.fs=Math.min(1.5,+(S.fs+.1).toFixed(2));save();applyPrefs()};
   $("#thD").onclick=function(){S.theme="dark";save();applyPrefs();settings()};
   $("#thP").onclick=function(){S.theme="paper";save();applyPrefs();settings()};
-  $("#sOn").onclick=function(){S.snd=1;save();Sound.start();applyPrefs();settings()};
-  $("#sOff").onclick=function(){S.snd=0;save();Sound.stop();applyPrefs();settings()};
   $("#chg").onclick=function(){picker("وين وصلت؟","إذا رجعت لورا، الأشياء اللي بعدها بترجع تتسكّر.",function(n){setReached(n)})};
   $("#shr").onclick=share;
 }
@@ -345,8 +341,6 @@ document.addEventListener("DOMContentLoaded",function(){
   Array.prototype.forEach.call(document.querySelectorAll(".tabs button"),function(b){b.onclick=function(){location.hash="#"+b.getAttribute("data-tab")}});
   $("#ov").addEventListener("click",function(e){if(e.target.id==="ov")closeSheet()});
   $("#setBtn").onclick=settings;
-  $("#sndBtn").onclick=function(){S.snd=S.snd?0:1;save();if(S.snd)Sound.start();else Sound.stop();applyPrefs();toast(S.snd?"الأجواء شغّالة 🌧":"الأجواء طافية")};
-  if(S.snd){var once=function(){Sound.start();document.removeEventListener("pointerdown",once)};document.addEventListener("pointerdown",once)}
   $("#igLink").href=IG;
   if(firstVisit)gate();
 });
