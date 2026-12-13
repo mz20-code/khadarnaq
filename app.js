@@ -206,7 +206,7 @@ function picker(title,note,cb,closable){
 }
 function gate(){
   sheet('<div class="unlock"><div class="seal" style="width:84px;height:84px;font-size:34px;margin:4px auto 10px">'+ico("web")+'</div><h3 class="gold" style="font-size:1.6em">مرحبًا بك في الشبكة</h3>'+
-  '<p>هذه الصفحة رفيقة الكتاب لا بديلته. كلّما أنهيت فصلًا ضغطت «أنهيت»، فتنفتح لك بطاقات الشخصيات والملفّات والأسئلة بقدر ما قرأت. لا حرف يُكشف قبل وقته.</p>'+
+  '<p>هذه الصفحة رفيقة الكتاب لا بديلته. كلّما أنهيت فصلًا ضغطت «أنهيت»، فتنفتح لك بطاقات الشخصيات بقدر ما قرأت. لا حرف يُكشف قبل وقته.</p>'+
   '<p class="muted small">وفي الصفحة الأخيرة، ملفٌّ أسود مختوم ينتظرك.</p><button class="btn" id="gGo" style="width:100%">أين وصلت؟</button></div>');
   $("#gGo").onclick=function(){picker("أين وصلت في الكتاب؟","اختر آخر ما أنهيته. يمكنك تغييره لاحقًا من الإعدادات.",function(n){S.start=Date.now();setReached(n,n<=0)})};
 }
