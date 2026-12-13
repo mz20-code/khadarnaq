@@ -56,16 +56,16 @@ h1{font-family:"Noto Naskh Arabic",serif;font-weight:700;font-size:clamp(56px,16
   <div class="top">
     <div class="kicker">سلسلة</div>
     <h1>الخَدَرْنَق</h1>
-    <p class="line">كلّ خيط بيوصل لعين.<br>وكلّ عين بتعرف عنّك <b>أكتر ممّا بتتخيّل</b>.</p>
+    <p class="line">كلّ خيطٍ يقود إلى عين.<br>وكلّ عينٍ تعرف عنك <b>أكثر ممّا تظنّ</b>.</p>
   </div>
   <div class="bottom">
     <a class="cta" href="part1.html">ابدأ القراءة</a>
     <a class="part" href="part1.html">
       <img src="img/cover-s.jpg" alt="غلاف خلف عيون العنكبوت">
-      <div><div class="n">الجزء ١</div><h2>خلف عيون العنكبوت</h2><p id="p1s">محمد علي زيدان</p></div>
+      <div><div class="n">الجزء الأوّل</div><h2>خلف عيون العنكبوت</h2><p id="p1s">محمد علي زيدان</p></div>
       <span class="go">‹</span>
     </a>
-    <div class="hint">المس الشاشة… الشبكة بتحسّ فيك</div>
+    <div class="hint">المس الشاشة… الشبكة تشعر بك</div>
   </div>
 </main>
 <script type="module">
@@ -73,7 +73,7 @@ import {startScene} from "./scene.js";
 try{startScene(document.getElementById("bg"))}catch(e){document.getElementById("bg").style.background="radial-gradient(80% 40% at 50% 60%,#8a1a0c,#070202 70%)"}
 </script>
 <script>
-try{var s=JSON.parse(localStorage.getItem("khd-part1")||"null");if(s&&s.r>=0){var A="٠١٢٣٤٥٦٧٨٩",n=function(x){return String(x).replace(/[0-9]/g,function(d){return A[d]})};document.getElementById("p1s").textContent=s.r>=27?"خلّصتو · الملف الأسود ناطرك":(s.r===0?"خلّصت التمهيد · كمّل":"وصلت للفصل "+n(s.r)+" · كمّل")}}catch(e){}
+try{var s=JSON.parse(localStorage.getItem("khd-part1")||"null");if(s&&s.r>=0){var A="٠١٢٣٤٥٦٧٨٩",n=function(x){return String(x).replace(/[0-9]/g,function(d){return A[d]})};document.getElementById("p1s").textContent=s.r>=27?"أنهيته · الملفّ الأسود ينتظرك":(s.r===0?"أنهيت التمهيد · تابع":"أنهيت الفصل "+n(s.r)+" · تابع")}}catch(e){}
 </script>
 </body>
 </html>
