@@ -61,56 +61,46 @@ function renderChapters(){
 }
 
 /* ---------- characters ---------- */
+var ROLE={"الملك":["king","♚","القلب الذي تدور حوله اللعبة. إن سقط، انتهت."],"الوزير":["queen","♛","أقوى قطعة وأوسعها حركة، تصل إلى حيث تشاء."],"الرخّ":["rook","♜","حارس الأطراف، يمضي في خطوط مستقيمة لا يوقفه إلّا ما يعترضه."],"الفيل":["bishop","♝","يرى من بعيد ويتحرّك في الأقطار، قريبٌ من الأسرار."],"الحصان":["knight","♞","الوحيد الذي يقفز فوق الجميع، حركته لا يتوقّعها أحد."],"الجنديّ":["pawn","♟","يتقدّم أوّلًا ويُضحّى به أوّلًا، لكنّه قد يبلغ آخر الرقعة."]};
+function roleOf(p){var k=Object.keys(ROLE).filter(function(r){return p.indexOf(r)===0})[0];return k?{k:k,g:ROLE[k][1],t:ROLE[k][2]}:null}
+function sideOf(p){return p.indexOf("الأبيض")>-1?"w":p.indexOf("الأسود")>-1?"b":""}
+function glyph(p){var r=roleOf(p);if(!r)return "";var w={"♚":"♔","♛":"♕","♜":"♖","♝":"♗","♞":"♘","♟":"♙"};return (sideOf(p)==="w"?w[r.g]:r.g)+"︎"}
+function firstName(c){return c.n.split("،")[0]}
 function renderPeople(){
   var h="",open=0;
   D.p.forEach(function(c,i){
     var on=S.r>=c.at;if(on)open++;
-    var fresh=on&&(isNew(c.at)||allLines(c).some(function(l){return isNew(l[0])}));
-    var cls="idc rv"+(S.r>=c.clear?"":" blur");
-    h+='<div class="'+cls+'" data-i="'+i+'"><img loading="lazy" src="'+(on?img(c):"img/p/"+c.id+"-b.webp")+'" alt="">'+
+    var fresh=on&&(isNew(c.at)||c.idn.some(function(r){return isNew(r[2]==null?c.at:r[2])}));
+    var blur=S.r<c.clear;
+    h+='<div class="fc rv'+(on?"":" off")+'" data-i="'+i+'"><div class="fi">'+
+      '<div class="ff'+(blur?" blur":"")+'"><img loading="lazy" src="'+(on?img(c):"img/p/"+c.id+"-b.webp")+'" alt="">'+
       '<div class="top2"><span>بطاقة رقم '+c.no+'</span><i class="chip"></i></div>'+
       (fresh?'<span class="nw">'+(isNew(c.at)?"جديد":"تحديث")+'</span>':'')+
-      (on?'<div class="bot"><b>'+esc(c.n.split("،")[0])+'</b><small>«'+esc(c.g)+'»</small><div class="mrz">'+mrz(c,1)+'</div></div>'
+      (on?'<div class="bot"><b>'+esc(firstName(c))+'</b><small>«'+esc(c.g)+'»</small><div class="mrz">'+mrz(c,1)+'</div></div><span class="tapme">'+ico("flip")+'</span>'
          :'<div class="lockmsg">'+ico("lock")+'<span>'+afterN(c.at)+'</span></div>')+'</div>';
+    if(on){
+      var rows=c.idn.filter(function(r){return r[0]!=="الاسم"}).map(function(r){var at=r[2]==null?c.at:r[2];
+        return at<=S.r?'<div class="row"><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>':'<div class="row lk"><span>'+esc(r[0])+'</span><i class="redact"></i><small>'+afterN(at)+'</small></div>'}).join("");
+      h+='<div class="fb"><div class="hd"><span>سلسلة الخدرنق · بطاقة رقم '+c.no+'</span><i class="chip"></i></div>'+
+        '<h3>'+esc(firstName(c))+'</h3><div class="tg">«'+esc(c.g)+'»</div>'+
+        (roleOf(c.piece)?'<div class="pc"><span class="gl">'+glyph(c.piece)+'</span><span>'+esc(c.piece)+'</span></div>':'<div class="pc"><span>'+esc(c.piece)+'</span></div>')+
+        '<div class="rows">'+rows+'</div><div class="mrz">'+mrz(c,1)+'</div><span class="stamp">سرّيّ</span></div>';
+    }
+    h+='</div></div>';
   });
   $("#pGrid").innerHTML=h;
-  $$("#pGrid .idc").forEach(function(el){var i=+el.getAttribute("data-i");if(S.r>=D.p[i].at)el.onclick=function(){openCard(i)};tilt(el)});
-  $("#pSub").textContent=open?("فُتحت "+n2a(open)+" بطاقة من "+n2a(D.p.length)+". كلّ بطاقة تكبر مع الفصول."):"تنفتح البطاقات واحدة بعد أخرى مع القراءة.";
-  observe();
+  $$("#pGrid .fc:not(.off)").forEach(function(el){el.onclick=function(){buzz(10);el.classList.toggle("flip")}});
+  $("#pSub").textContent=open?("فُتحت "+n2a(open)+" بطاقة من "+n2a(D.p.length)+". المس البطاقة لتقلبها."):"تنفتح البطاقات واحدة بعد أخرى مع القراءة.";
+  renderLegend();observe();
 }
-function allLines(c){var a=[].concat(c.tr,c.hd,c.rv);if(c.q)a.push(c.q);return a}
-function lines(arr){
-  var h="",locked=0;
-  arr.forEach(function(l){if(l[0]<=S.r)h+='<div class="li'+(isNew(l[0])?" fresh":"")+'">'+esc(l[1])+(l[0]>0?'<small>'+chLabel(l[0])+(isNew(l[0])?" · جديد":"")+'</small>':'')+'</div>';else locked++});
-  arr.filter(function(l){return l[0]>S.r}).slice(0,1).forEach(function(l){h+='<div class="li lk"><span class="redact" style="width:70%"></span><small>'+afterN(l[0])+(locked>1?" · وغيرها "+n2a(locked-1):"")+'</small></div>'});
-  return h||'<p class="muted small">لا شيء بعد.</p>';
+function renderLegend(){
+  var h='<summary>'+ico("chess")+'<span>قصّة القطع على الرقعة</span></summary><p class="muted small" style="margin:8px 0 12px">كلّ شخصيّة في الجزء الأوّل تقابلها قطعة على رقعة الشطرنج. اقلب بطاقتها لتعرف قطعتها. الأبيض والأسود لونان على الرقعة فقط، ولا يدلّان على الخير والشرّ.</p>';
+  Object.keys(ROLE).forEach(function(k){
+    var who=D.p.filter(function(c){return c.at<=S.r&&c.piece.indexOf(k)===0}).map(function(c){return '<em>'+esc(firstName(c).split(" ")[0])+'</em>'}).join("");
+    h+='<div class="lg"><span class="gl">'+ROLE[k][1]+'︎</span><div><b>'+k+'</b><p>'+ROLE[k][2]+'</p>'+(who?'<div class="who">'+who+'</div>':'')+'</div></div>';
+  });
+  $("#legend").innerHTML=h;
 }
-function openCard(i){
-  var c=D.p[i],clear=S.r>=c.clear;
-  var name=c.n.split("،")[0];
-  var dl=c.idn.filter(function(r){return r[0]!=="الاسم"}).slice(0,3).map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1].length>38?r[1].slice(0,36)+"…":r[1])+'</dd>'}).join("");
-  var h='<button class="x" data-close aria-label="إغلاق">'+ico("x")+'</button>'+
-  '<div class="card3d"><div class="idcard" id="idcard"><div class="ph'+(clear?"":" blur")+'"><img src="'+img(c)+'" alt=""><span class="scan"></span></div>'+
-  '<div><div class="hd"><span>سلسلة الخدرنق · بطاقة رقم '+c.no+'</span><i class="chip"></i></div><h3>'+esc(name)+'</h3><div class="tg">«'+esc(c.g)+'» · '+esc(c.piece)+'</div><dl>'+dl+'</dl></div>'+
-  '<div class="mrz">'+mrz(c,1)+'</div><span class="stamp">سرّيّ</span></div></div>';
-  var P=[
-    ["الهويّة",'<h4>الهويّة</h4>'+c.idn.map(function(r){return '<div class="row"><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>'}).join("")],
-    ["الملامح والطباع",'<h4>الملامح والطباع</h4>'+lines(c.tr)],
-    [c.id==="jumana"||c.id==="shirin"?"بصوتها":"بصوته",'<h4>'+(c.id==="jumana"||c.id==="shirin"?"بصوتها":"بصوته")+'</h4>'+(c.q?(c.q[0]<=S.r?'<div class="quote">'+esc(c.q[1])+'<small>'+chLabel(c.q[0])+'</small></div>':'<div class="li lk"><span class="redact" style="width:80%"></span><small>'+afterN(c.q[0])+'</small></div>'):'<p class="muted small">لا شيء بعد.</p>')],
-    [c.id==="jumana"||c.id==="shirin"?"ما تُخفيه":"ما يُخفيه",'<h4>'+(c.id==="jumana"||c.id==="shirin"?"ما تُخفيه":"ما يُخفيه")+'</h4>'+(c.hq?'<div class="hq"><span>السؤال</span>'+esc(c.hq)+'</div>':'')+(c.hd.length?lines(c.hd):'')],
-    ["ما كشفته الفصول",'<h4>ما كشفته الفصول</h4>'+lines(c.rv)]
-  ];
-  h+='<div class="pgtabs">'+P.map(function(p,j){return '<button data-pg="'+j+'" class="'+(j?"":"on")+'">'+p[0]+'</button>'}).join("")+'</div>';
-  h+='<div class="pages" id="pages">'+P.map(function(p){return '<div class="pg">'+p[1]+'</div>'}).join("")+'</div>';
-  h+='<div class="dots">'+P.map(function(p,j){return '<i class="'+(j?"":"on")+'"></i>'}).join("")+'</div>';
-  sheet(h);buzz(15);
-  var pages=$("#pages"),btns=$$(".pgtabs button"),dots=$$(".dots i");
-  function setOn(j){btns.forEach(function(b,k){b.classList.toggle("on",k===j)});dots.forEach(function(d,k){d.classList.toggle("on",k===j)});if(btns[j])btns[j].scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})}
-  btns.forEach(function(b,j){b.onclick=function(){pages.children[j].scrollIntoView({behavior:"smooth",block:"nearest",inline:"start"});setOn(j)}});
-  pages.addEventListener("scroll",function(){var j=Math.round(Math.abs(pages.scrollLeft)/pages.clientWidth);setOn(j)},{passive:true});
-  tilt($("#idcard"),true);
-}
-
 /* 3D tilt on touch / mouse */
 function tilt(el,strong){
   var m=strong?10:7;
@@ -120,73 +110,61 @@ function tilt(el,strong){
   el.addEventListener("pointermove",mv);el.addEventListener("pointerleave",out);el.addEventListener("touchmove",mv,{passive:true});el.addEventListener("touchend",out);
 }
 
-/* ---------- files ---------- */
-function renderFiles(){
-  var h="",locked=[];
-  D.f.forEach(function(f){
-    var vis=f.L.filter(function(l){return l.a<=S.r});
-    if(!vis.length){locked.push(f.L[0].a);return}
-    var fresh=f.L.some(function(l){return isNew(l.a)});
-    h+='<div class="doc rv"><span class="tab">'+chLabel(f.L[0].a)+'</span>'+(fresh?'<span class="new">جديد</span>':'')+'<h4>'+esc(f.n)+'</h4>';
-    vis.forEach(function(l,j){h+=j?'<div class="lay"><small>'+chLabel(l.a)+'</small><p>'+esc(l.t)+'</p></div>':'<p>'+esc(l.t)+'</p>'});
-    if(f.L.length>vis.length)h+='<div class="bars"><span style="width:72%"></span><span style="width:44%"></span></div>';
-    h+='</div>';
-  });
-  locked.sort(function(a,b){return a-b});
-  locked.slice(0,2).forEach(function(a){h+='<div class="doc sealed rv"><span class="tab">مختوم</span><div class="bars"><span style="width:80%"></span><span style="width:58%"></span><span style="width:34%"></span></div><p class="small muted">'+afterN(a)+'</p></div>'});
-  if(locked.length>2)h+='<p class="muted small" style="text-align:center">و'+n2a(locked.length-2)+' ملفّات أخرى مختومة.</p>';
-  $("#fList").innerHTML=h;observe();
-}
-
-/* ---------- questions ---------- */
-function renderQ(){
-  var open=[],solved=[];
-  D.q.forEach(function(q){if(q.a>S.r)return;if(q.r!==null&&q.r<=S.r)solved.push(q);else open.push(q)});
-  var h="";
-  open.forEach(function(q){h+='<div class="qq rv"><span class="m">؟</span><div><span class="qt">'+esc(q.t)+'</span>'+(isNew(q.a)?' <span class="pill">جديد</span>':'')+'</div></div>'});
-  if(solved.length){h+='<h2 class="sh" style="font-size:1.25em;margin:22px 0 10px">أُجيب عنها</h2>';
-    solved.forEach(function(q){h+='<div class="qq solved rv"><span class="m">'+ico("check")+'</span><div><span class="qt">'+esc(q.t)+'</span><span class="ans">'+esc(q.x)+' <span class="muted small">('+chLabel(q.r)+')</span></span></div></div>'})}
-  $("#qList").innerHTML=h||'<p class="muted">تبدأ الأسئلة من الورقة الأولى.</p>';
-  $("#qSub").textContent=open.length?("أسئلة بلا جواب حتى الآن: "+n2a(open.length)):"";
-  observe();
-}
-
 /* ---------- black file ---------- */
+function papers(){
+  var B=D.b,P=[];
+  P.push(['الدفعة الثالثة','<div class="bt">'+B.batch.map(function(r){return '<div class="'+(r[0]==="٠٩"?"hot":"")+'"><b>'+r[0]+'</b><span>'+esc(r[1])+'</span></div>'}).join("")+'</div>']);
+  P.push(['الأذرع','<p>'+esc(B.arms)+'</p>']);
+  P.push(['الرأس','<p>'+esc(B.head)+'</p>']);
+  P.push(['يوسف','<p>'+esc(B.youssef)+'</p>']);
+  P.push(['آسر','<p>'+esc(B.aser)+'</p>']);
+  P.push(['رحلتك','<div class="counter lt"><div><b>'+n2a(days(S.start,S.done))+'</b><span>يوم قراءة</span></div><div><b>'+n2a(LAST)+'</b><span>فصلًا</span></div><div><b>'+n2a(D.p.length)+'</b><span>بطاقة</span></div></div>']);
+  P.push(['نظريّتك','<p class="small">مَن ٠٩؟ مَن الرأس؟ ولماذا اسم آسر في الصفحة الأخيرة؟ اكتب نظريّتك؛ تُحفظ على هاتفك.</p><textarea id="theory" placeholder="أظنّ أنّ…"></textarea><div class="btns"><button class="btn ghost" id="copyTh">انسخ</button><a class="btn" href="'+IG+'" target="_blank" rel="noopener">أرسلها على إنستغرام</a></div>']);
+  P.push(['الجزء الثاني','<p style="text-align:center">الخيط لم ينقطع. قريبًا.</p><div style="text-align:center"><a class="btn" href="'+IG+'" target="_blank" rel="noopener">تابِع لتكون أوّل من يعرف</a></div>']);
+  return P;
+}
+function paperHTML(p,i,fresh){var rot=((i*53)%7-3)*.7;return '<div class="paper'+(fresh?" fresh":"")+'" style="--rot:'+rot+'deg"><span class="stamp2">سرّيّ</span><span class="pn">ورقة '+n2a(i+1)+'</span><h3>'+esc(p[0])+'</h3>'+p[1]+'</div>'}
+function folderHTML(state,sub){
+  return '<div class="folder '+state+'" id="folder"><div class="fback"></div><div class="fsheet"></div><div class="fsheet s2"></div><div class="fcover"><div class="emb"><svg viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width=".7"><circle cx="50" cy="50" r="6"/><circle cx="50" cy="50" r="14"/><circle cx="50" cy="50" r="23"/><circle cx="50" cy="50" r="33"/><circle cx="50" cy="50" r="44"/><path d="M50 6V94M6 50H94M19 19L81 81M81 19L19 81"/></g></svg></div><h2>الملفّ الأسود</h2><div class="seal'+(state==="lock"?" lk":"")+'" id="sealBtn">'+ico("lock")+'</div>'+(sub||"")+'</div></div>';
+}
 function renderBlack(){
-  var el=$("#blackBox"),h;
+  var el=$("#blackBox");
   if(S.r<LAST){var left=LAST-S.r;
-    el.innerHTML='<div class="black"><div class="seal lk">'+ico("lock")+'</div><h2>الملفّ الأسود</h2><p class="muted">مختومٌ بالشمع الأحمر. لا يُفتح إلّا بعد الصفحة الأخيرة.</p><div class="counter"><div><b>'+n2a(left)+'</b><span>فصول متبقّية</span></div><div><b>'+n2a(days(S.start))+'</b><span>يومًا في الشبكة</span></div></div></div>';return}
+    el.innerHTML=folderHTML("lock",'<p class="fp">مختومٌ بالشمع الأحمر. لا يُفتح إلّا بعد الصفحة الأخيرة.</p><div class="counter"><div><b>'+n2a(left)+'</b><span>فصول متبقّية</span></div><div><b>'+n2a(days(S.start))+'</b><span>يومًا في الشبكة</span></div></div>');return}
   if(!S.opened){
-    el.innerHTML='<div class="black"><div class="seal" id="sealBtn" style="cursor:pointer">'+ico("lock")+'</div><h2>الملفّ الأسود</h2><p class="muted">أنهيت الجزء الأوّل. قبل أن تكسر الختم: هل قرأت السطر الأخير؟</p><button class="btn red" id="openBlack" style="width:100%;margin-top:10px">نعم، اكسر الختم</button></div>';
-    $("#openBlack").onclick=$("#sealBtn").onclick=function(){S.opened=1;if(!S.done)S.done=Date.now();save();shot();renderBlack()};return}
-  var B=D.b;
-  h='<div class="black bf"><p class="small muted" style="text-align:center;margin:0">سرّيّ · الدفعة الثالثة</p><h2 style="text-align:center">الملفّ الأسود</h2>';
-  h+='<h3>الدفعة الثالثة</h3><div class="bt">';
-  B.batch.forEach(function(r){h+='<div class="'+(r[0]==="٠٩"?"hot":"")+'"><b>'+r[0]+'</b><span>'+esc(r[1])+'</span></div>'});
-  h+='</div><h3>الأذرع</h3><p>'+esc(B.arms)+'</p><h3>الرأس</h3><p>'+esc(B.head)+'</p><h3>يوسف</h3><p>'+esc(B.youssef)+'</p><h3>آسر</h3><p>'+esc(B.aser)+'</p>';
-  h+='<h3>ما زال مفتوحًا</h3><ul>'+D.q.filter(function(q){return q.r===null}).map(function(q){return '<li>'+esc(q.t)+'</li>'}).join("")+'</ul>';
-  h+='<h3>رحلتك</h3><div class="counter"><div><b>'+n2a(days(S.start,S.done))+'</b><span>يوم قراءة</span></div><div><b>'+n2a(LAST)+'</b><span>فصلًا</span></div><div><b>'+n2a(D.p.length)+'</b><span>بطاقة</span></div></div>';
-  h+='<h3>نظريّتك</h3><p class="small muted">مَن ٠٩؟ مَن الرأس؟ ولماذا اسم آسر في الصفحة الأخيرة؟ اكتب نظريّتك هنا؛ تُحفظ على هاتفك، ويمكنك أن ترسلها إلى الكاتب.</p><textarea id="theory" placeholder="أظنّ أنّ…"></textarea><div class="btns"><button class="btn ghost" id="copyTh">انسخ النظريّة</button><a class="btn" href="'+IG+'" target="_blank" rel="noopener">أرسلها على إنستغرام</a></div>';
-  h+='<div style="text-align:center;margin-top:26px"><p class="small muted" style="margin:0">سلسلة الخَدَرْنَق</p><h2 style="font-size:1.5em">الجزء الثاني</h2><p class="muted">الخيط لم ينقطع. قريبًا.</p><a class="btn" href="'+IG+'" target="_blank" rel="noopener">تابِع لتكون أوّل من يعرف</a></div></div>';
-  el.innerHTML=h;
-  var ta=$("#theory");ta.value=S.theory||"";ta.oninput=function(){S.theory=ta.value;save()};
-  $("#copyTh").onclick=function(){var t=ta.value.trim();if(!t){toast("اكتب شيئًا أوّلًا");return}
-    var txt="نظريّتي عن «خلف عيون العنكبوت»:\n"+t;if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){toast("نُسخت")},function(){toast("تعذّر النسخ")});else toast("تعذّر النسخ")};
+    el.innerHTML=folderHTML("sealed",'<p class="fp">أنهيت الجزء الأوّل. المس الختم لتكسره.</p>');
+    $("#folder").onclick=function(){buzz([20,30,60]);S.opened=1;S.bfDrawn=0;if(!S.done)S.done=Date.now();save();shot();renderBlack()};return}
+  var P=papers(),n=Math.min(S.bfDrawn||0,P.length);
+  var h=folderHTML("open")+'<div class="draw"><button class="btn red" id="drawBtn"'+(n>=P.length?' hidden':'')+'>'+(n?"اسحب الورقة التالية":"اسحب أوّل ورقة")+'</button><p class="small muted" id="drawInfo">'+(n>=P.length?"هذه كلّ الأوراق.":"الأوراق: "+n2a(n)+" من "+n2a(P.length))+'</p></div><div class="pile" id="pile">';
+  for(var i=0;i<n;i++)h+=paperHTML(P[i],i,false);
+  h+='</div>';
+  el.innerHTML=h;bindPapers();
+  function draw(){var k=S.bfDrawn||0;if(k>=P.length)return;buzz([14,20,30]);S.bfDrawn=k+1;save();
+    var f=$("#folder");f.classList.remove("pulse");void f.offsetWidth;f.classList.add("pulse");
+    $("#pile").insertAdjacentHTML("afterbegin",paperHTML(P[k],k,true));bindPapers();
+    var left=P.length-S.bfDrawn;$("#drawInfo").textContent=left?"الأوراق: "+n2a(S.bfDrawn)+" من "+n2a(P.length):"هذه كلّ الأوراق.";
+    if(!left)$("#drawBtn").hidden=true;else $("#drawBtn").textContent="اسحب الورقة التالية";
+    var pp=$("#pile .paper");if(pp)setTimeout(function(){pp.scrollIntoView({behavior:"smooth",block:"center"})},350)}
+  $("#drawBtn").onclick=draw;$("#folder").onclick=draw;
+}
+function bindPapers(){
+  var ta=$("#theory");if(ta&&!ta._b){ta._b=1;ta.value=S.theory||"";ta.oninput=function(){S.theory=ta.value;save()};
+    ta.onclick=function(e){e.stopPropagation()};
+    $("#copyTh").onclick=function(){var t=ta.value.trim();if(!t){toast("اكتب شيئًا أوّلًا");return}
+      var txt="نظريّتي عن «خلف عيون العنكبوت»:\n"+t;if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){toast("نُسخت")},function(){toast("تعذّر النسخ")});else toast("تعذّر النسخ")}}
 }
 
 function renderBadges(){$$(".tabs button").forEach(function(b){b.classList.toggle("new",!!S.newTabs[b.getAttribute("data-tab")])})}
-function renderAll(){renderTop();renderChapters();renderPeople();renderFiles();renderQ();renderBlack();renderBadges();updateFab()}
+function renderAll(){renderTop();renderChapters();renderPeople();renderBlack();renderBadges();updateFab()}
 
 /* ---------- unlocking ---------- */
 function collectNew(from,to){
   var out=[],faces=[];
   D.p.forEach(function(c){var nm=c.n.split("،")[0];
     if(c.at>from&&c.at<=to){faces.push(c);out.push({k:"people",i:"id",t:"بطاقة جديدة: "+nm})}
-    else if(c.at<=to&&allLines(c).some(function(l){return l[0]>from&&l[0]<=to}))out.push({k:"people",i:"id",t:"سطر جديد في بطاقة "+nm});
+    else if(c.at<=to&&c.idn.some(function(r){var q=r[2]==null?c.at:r[2];return q>from&&q<=to}))out.push({k:"people",i:"id",t:"سطر جديد في بطاقة "+nm});
     if(c.clear!==c.at&&c.clear>from&&c.clear<=to&&c.at<=from)faces.push(c);
   });
-  D.f.forEach(function(f){var a=f.L.filter(function(l){return l.a>from&&l.a<=to});if(a.length)out.push({k:"files",i:"folder",t:(f.L[0].a>from?"ملفّ جديد: ":"إضافة إلى: ")+f.n})});
-  D.q.forEach(function(q){if(q.a>from&&q.a<=to)out.push({k:"q",i:"q",t:"سؤال: "+q.t});if(q.r!==null&&q.r>from&&q.r<=to)out.push({k:"q",i:"check",t:"أُجيب: "+q.t})});
   return {items:out,faces:faces};
 }
 function setReached(n,quiet){

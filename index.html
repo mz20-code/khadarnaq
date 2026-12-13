@@ -65,12 +65,12 @@ h1{font-family:"Noto Naskh Arabic",serif;font-weight:700;font-size:clamp(56px,16
       <div><div class="n">الجزء الأوّل</div><h2>خلف عيون العنكبوت</h2><p id="p1s">محمد علي زيدان</p></div>
       <span class="go">‹</span>
     </a>
-    <div class="hint">المس الشاشة… الشبكة تشعر بك</div>
+    <div class="hint">اسحب لتدوير الرقعة · المس قطعةً لتقفز</div>
   </div>
 </main>
 <script type="module">
 import {startScene} from "./scene.js";
-try{startScene(document.getElementById("bg"))}catch(e){document.getElementById("bg").style.background="radial-gradient(80% 40% at 50% 60%,#8a1a0c,#070202 70%)"}
+try{startScene(document.getElementById("bg"),{home:true})}catch(e){document.getElementById("bg").style.background="radial-gradient(80% 40% at 50% 60%,#8a1a0c,#070202 70%)"}
 </script>
 <script>
 try{var s=JSON.parse(localStorage.getItem("khd-part1")||"null");if(s&&s.r>=0){var A="٠١٢٣٤٥٦٧٨٩",n=function(x){return String(x).replace(/[0-9]/g,function(d){return A[d]})};document.getElementById("p1s").textContent=s.r>=27?"أنهيته · الملفّ الأسود ينتظرك":(s.r===0?"أنهيت التمهيد · تابع":"أنهيت الفصل "+n(s.r)+" · تابع")}}catch(e){}

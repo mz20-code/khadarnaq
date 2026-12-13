@@ -34,9 +34,7 @@
     </div>
     <div id="chList"></div>
   </section>
-  <section class="sec" id="sec-people"><h2 class="sh">الشخصيات</h2><p class="sub" id="pSub"></p><div class="ids" id="pGrid"></div></section>
-  <section class="sec" id="sec-files"><h2 class="sh">الملفّات</h2><p class="sub">أوراق وأدلّة، كلٌّ في وقته.</p><div id="fList"></div></section>
-  <section class="sec" id="sec-q"><h2 class="sh">الأسئلة</h2><p class="sub" id="qSub"></p><div id="qList"></div></section>
+  <section class="sec" id="sec-people"><h2 class="sh">الشخصيات</h2><p class="sub" id="pSub"></p><details class="legend" id="legend"></details><div class="ids" id="pGrid"></div></section>
   <section class="sec" id="sec-black"><div id="blackBox"></div></section>
   <footer>سلسلة الخَدَرْنَق · الجزء الأوّل<br>محمد علي زيدان · <a id="igLink" target="_blank" rel="noopener">إنستغرام</a></footer>
 </main>
@@ -46,8 +44,6 @@
 <nav class="tabs">
   <button data-tab="ch"><svg><use href="#i-book"/></svg><span>الفصول</span><i class="dot"></i></button>
   <button data-tab="people"><svg><use href="#i-id"/></svg><span>الشخصيات</span><i class="dot"></i></button>
-  <button data-tab="files"><svg><use href="#i-folder"/></svg><span>الملفّات</span><i class="dot"></i></button>
-  <button data-tab="q"><svg><use href="#i-q"/></svg><span>الأسئلة</span><i class="dot"></i></button>
   <button data-tab="black"><svg><use href="#i-lock"/></svg><span>الملفّ الأسود</span><i class="dot"></i></button>
 </nav>
 
@@ -66,7 +62,7 @@
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></symbol>
   <symbol id="i-web" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/><path d="M12 7l3.5 1.5L17 12l-1.5 3.5L12 17l-3.5-1.5L7 12l1.5-3.5z"/></symbol>
-</svg>
+<symbol id="i-flip" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8M20 4v4h-4M20 12a8 8 0 0 1-13.7 5.6L4 16M4 20v-4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-chess" viewBox="0 0 24 24"><path d="M12 3v3M10.5 4.5h3M9 21h6M8 21c0-3 1-4 2-6-2-1-3-3-3-5a5 5 0 0 1 10 0c0 2-1 4-3 5 1 2 2 3 2 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 
 <script src="data.js"></script>
 <script src="app.js"></script>

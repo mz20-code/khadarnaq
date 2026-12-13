@@ -253,3 +253,89 @@ textarea{width:100%;min-height:120px;border-radius:14px;padding:12px;font:16px/1
 @keyframes fl{0%{opacity:0}8%{opacity:1}100%{opacity:0}}
 .toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;padding:10px 18px;border-radius:30px;background:#2a0b08;border:1px solid var(--line2);font-size:.9em;display:none;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
+
+/* ===== flip ID cards ===== */
+.ids{perspective:1400px}
+.fc{position:relative;aspect-ratio:4/5.6;perspective:1200px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fc.off{cursor:default}
+.fi{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.fc.flip .fi{transform:rotateY(180deg)}
+.ff,.fb{position:absolute;inset:0;border-radius:16px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ff{background:#120404}
+.ff img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter 1.2s ease,transform 1.2s ease}
+.ff.blur img{filter:blur(10px) saturate(.4) brightness(.45);transform:scale(1.15)}
+.ff:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(7,2,2,.97) 4%,rgba(7,2,2,.55) 32%,transparent 55%);box-shadow:inset 0 0 0 1px rgba(231,194,122,.35);border-radius:16px}
+.ff .top2{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:8px 10px;font:500 .66em "Reem Kufi",sans-serif;color:var(--g1);background:linear-gradient(180deg,rgba(0,0,0,.7),transparent)}
+.ff .chip,.fb .chip{width:22px;height:16px;border-radius:3px;background:linear-gradient(135deg,var(--g1),var(--g3));display:inline-block}
+.ff .bot{position:absolute;bottom:0;left:0;right:0;z-index:2;padding:10px 12px 12px}
+.ff .bot b{display:block;font-size:1.12em;line-height:1.35;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ff .bot small{display:block;font-size:.74em;color:var(--ink2);line-height:1.5}
+.ff .bot .mrz{margin-top:6px;font:500 .55em monospace;letter-spacing:1.5px;color:rgba(231,194,122,.45);direction:ltr;text-align:left;white-space:nowrap;overflow:hidden}
+.ff .nw{position:absolute;top:34px;left:8px;z-index:3;font:500 .62em "Reem Kufi",sans-serif;background:var(--red);color:#fff;border-radius:20px;padding:1px 9px;box-shadow:0 0 12px var(--red)}
+.ff .lockmsg{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink2);font-size:.8em;text-align:center;padding:0 10px}
+.ff .lockmsg svg{width:28px;height:28px;color:var(--g3)}
+.ff .tapme{position:absolute;top:34px;right:8px;z-index:3;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.55);border:1px solid rgba(231,194,122,.4);display:flex;align-items:center;justify-content:center;color:var(--g1);animation:breathe 3s ease-in-out infinite}
+.ff .tapme svg{width:15px;height:15px}
+.fb{transform:rotateY(180deg);padding:12px 12px 10px;display:flex;flex-direction:column;
+  background:radial-gradient(120% 80% at 50% 0%,rgba(255,59,31,.16),transparent 60%),linear-gradient(160deg,#241008,#0e0404);box-shadow:inset 0 0 0 1px rgba(231,194,122,.4)}
+.fb .hd{font:500 .6em "Reem Kufi",sans-serif;color:var(--g2);display:flex;justify-content:space-between;align-items:center;gap:6px}
+.fb h3{margin:8px 0 0;font-size:1.25em;line-height:1.3;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fb .tg{font-size:.78em;color:#ff9b80;margin-bottom:6px}
+.fb .pc{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:.82em;color:var(--g1)}
+.fb .pc .gl{font-size:1.9em;line-height:1;color:var(--g1);font-family:"Noto Sans Symbols 2","Segoe UI Symbol",serif}
+.fb .rows{margin-top:6px;overflow-y:auto;flex:1;min-height:0;font-size:.74em;line-height:1.5}
+.fb .row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;padding:4px 0;border-bottom:1px dashed rgba(231,194,122,.15)}
+.fb .row span{color:var(--dim)}.fb .row b{font-weight:500;color:var(--ink)}
+.fb .row.lk{grid-template-columns:auto 1fr}.fb .row.lk small{grid-column:1/-1;color:var(--dim);font-size:.85em}
+.fb .row .redact{height:9px;display:block;align-self:center;border-radius:3px;background:rgba(231,194,122,.18)}
+.fb .mrz{font:500 .5em monospace;letter-spacing:1.5px;color:rgba(231,194,122,.45);direction:ltr;text-align:left;white-space:nowrap;overflow:hidden;padding-top:6px}
+.fb .stamp{position:absolute;top:44%;left:-8px;transform:rotate(-18deg);border:2px solid rgba(255,59,31,.55);color:rgba(255,59,31,.55);font:700 1.3em "Reem Kufi",sans-serif;padding:0 10px;border-radius:6px;pointer-events:none}
+.fc.off .fi{transform:none}
+/* legend */
+.legend{margin:0 0 14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.035);padding:10px 14px}
+.legend summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;font:600 1em "Reem Kufi",sans-serif;color:var(--g1)}
+.legend summary::-webkit-details-marker{display:none}
+.legend summary svg{width:20px;height:20px}
+.legend .lg{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px dashed rgba(231,194,122,.15)}
+.legend .lg .gl{font-size:28px;line-height:1;color:var(--g1);text-align:center;font-family:"Noto Sans Symbols 2","Segoe UI Symbol",serif}
+.legend .lg b{color:var(--g2);font-family:"Reem Kufi",sans-serif}.legend .lg p{margin:2px 0;font-size:.85em;color:var(--ink2)}
+.legend .who{display:flex;flex-wrap:wrap;gap:5px}.legend .who em{font-style:normal;font-size:.75em;padding:1px 9px;border-radius:20px;background:rgba(255,59,31,.14);border:1px solid var(--line2);color:#ffb7a5}
+
+/* ===== black folder ===== */
+#blackBox{perspective:1400px}
+.folder{position:relative;width:min(320px,86%);aspect-ratio:3/4;margin:10px auto 18px;cursor:pointer;transform-style:preserve-3d;-webkit-tap-highlight-color:transparent}
+.folder .fback{position:absolute;inset:0;border-radius:6px 16px 16px 6px;background:linear-gradient(160deg,#17090a,#050202);box-shadow:0 24px 50px rgba(0,0,0,.7),0 0 0 1px rgba(231,194,122,.18)}
+.folder .fsheet{position:absolute;inset:8px 10px 8px 12px;border-radius:4px;background:#efe3c8;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.folder .fsheet.s2{inset:12px 14px 12px 8px;background:#e5d6b4;transform:rotate(-1.4deg)}
+.folder .fcover{position:absolute;inset:0;border-radius:6px 16px 16px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px 16px;text-align:center;overflow:hidden;
+  transform-origin:100% 50%;transition:transform 1s cubic-bezier(.3,.8,.2,1);
+  background:radial-gradient(130% 80% at 30% 10%,#2b1210,#0a0303 60%),#0a0303;box-shadow:inset 0 0 0 1px rgba(231,194,122,.28),inset 0 0 40px rgba(0,0,0,.8)}
+.folder .fcover:before{content:"";position:absolute;inset:10px;border-radius:4px 12px 12px 4px;border:1px solid rgba(231,194,122,.22);pointer-events:none}
+.folder .fcover:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.015) 0 2px,transparent 2px 5px);pointer-events:none}
+.folder .emb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(231,194,122,.16);pointer-events:none}.folder .emb svg{width:92%}
+.folder h2{position:relative;font-family:"Reem Kufi",sans-serif;font-size:1.9em;margin:0 0 6px;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.folder .seal{position:relative;width:84px;height:84px;margin:6px auto;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#ffd6c8;
+  background:radial-gradient(circle at 35% 30%,#ff5a3c,#a3170c 55%,#5e0b05);box-shadow:0 6px 18px rgba(255,59,31,.45),inset 0 -6px 10px rgba(0,0,0,.35),inset 0 4px 8px rgba(255,200,180,.35)}
+.folder .seal svg{width:34px;height:34px}
+.folder .fp{position:relative;margin:4px 0 0;font-size:.82em;color:var(--ink2);line-height:1.6}
+.folder .counter{position:relative;width:100%}
+.folder.open .fcover{transform:rotateY(-148deg)}
+.folder.open .seal{opacity:0}
+.folder.pulse .fsheet{animation:fpulse .5s ease}
+@keyframes fpulse{50%{transform:translateY(-12px)}}
+.folder.lock,.folder.sealed{cursor:pointer}
+.folder.lock{cursor:default}
+.draw{text-align:center;margin-bottom:14px}.draw .btn{min-width:210px}
+.pile{display:flex;flex-direction:column;gap:14px;align-items:center;padding-bottom:24px}
+.paper{position:relative;width:min(100%,460px);border-radius:3px;padding:20px 18px 18px;color:#2a1a10;text-align:right;
+  background:linear-gradient(180deg,#f4e9cf,#e8d9b6);box-shadow:0 10px 24px rgba(0,0,0,.55),inset 0 0 40px rgba(120,80,30,.15);transform:rotate(var(--rot,0deg))}
+.paper h3{margin:0 0 8px;font:700 1.25em "Reem Kufi",sans-serif;color:#5b1409}
+.paper p{margin:0;font-size:.95em;line-height:1.9;color:#2a1a10}
+.paper .pn{position:absolute;top:8px;left:12px;font:500 .65em "Reem Kufi",sans-serif;color:#8a6a40}
+.paper .stamp2{position:absolute;bottom:10px;left:12px;transform:rotate(-10deg);border:2px solid rgba(170,20,10,.55);color:rgba(170,20,10,.55);font:700 .95em "Reem Kufi",sans-serif;padding:0 8px;border-radius:4px}
+.paper .bt div{background:rgba(90,50,20,.07);border-color:rgba(90,50,20,.2)}.paper .bt b{color:#7a2a12}.paper .bt .hot{background:rgba(170,20,10,.12)}.paper .bt .hot b{color:#b4180c}.paper .bt span{color:#2a1a10}
+.paper .counter div{background:rgba(90,50,20,.07);border-color:rgba(90,50,20,.2)}.paper .counter b{color:#7a2a12}.paper .counter span{color:#4a3520}
+.paper textarea{width:100%;min-height:110px;margin:8px 0;border-radius:6px;border:1px dashed rgba(90,50,20,.4);background:rgba(255,255,255,.4);color:#2a1a10;padding:8px;font:inherit}
+.paper .btns{display:flex;gap:8px;flex-wrap:wrap}
+.paper.fresh{animation:slideOut .9s cubic-bezier(.2,.9,.2,1) both}
+@keyframes slideOut{0%{opacity:0;transform:translateY(-260px) rotate(calc(var(--rot) - 8deg)) scale(.9)}60%{opacity:1}100%{opacity:1;transform:translateY(0) rotate(var(--rot)) scale(1)}}
