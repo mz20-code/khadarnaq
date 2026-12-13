@@ -79,11 +79,11 @@ function renderPeople(){
       (on?'<div class="bot"><b>'+esc(firstName(c))+'</b><small>«'+esc(c.g)+'»</small><div class="mrz">'+mrz(c,1)+'</div></div><span class="tapme">'+ico("flip")+'</span>'
          :'<div class="lockmsg">'+ico("lock")+'<span>'+afterN(c.at)+'</span></div>')+'</div>';
     if(on){
-      var rows=c.idn.filter(function(r){return r[0]!=="الاسم"}).map(function(r){var at=r[2]==null?c.at:r[2];
+      var rows=c.idn.filter(function(r){return ["العمر","المهنة","العمل","المدينة"].indexOf(r[0])>-1}).map(function(r){return r[0]==="المدينة"&&r[1].indexOf("،")>-1?[r[0],r[1].split("،")[0],r[2]]:r}).map(function(r){var at=r[2]==null?c.at:r[2];
         return at<=S.r?'<div class="row"><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>':'<div class="row lk"><span>'+esc(r[0])+'</span><i class="redact"></i><small>'+afterN(at)+'</small></div>'}).join("");
       h+='<div class="fb"><div class="hd"><span>سلسلة الخدرنق · بطاقة رقم '+c.no+'</span><i class="chip"></i></div>'+
         '<h3>'+esc(firstName(c))+'</h3><div class="tg">«'+esc(c.g)+'»</div>'+
-        (roleOf(c.piece)?'<div class="pc"><span class="gl">'+glyph(c.piece)+'</span><span>'+esc(c.piece)+'</span></div>':'<div class="pc"><span>'+esc(c.piece)+'</span></div>')+
+        
         '<div class="rows">'+rows+'</div><div class="mrz">'+mrz(c,1)+'</div><span class="stamp">سرّيّ</span></div>';
     }
     h+='</div></div>';
@@ -91,15 +91,7 @@ function renderPeople(){
   $("#pGrid").innerHTML=h;
   $$("#pGrid .fc:not(.off)").forEach(function(el){el.onclick=function(){buzz(10);el.classList.toggle("flip")}});
   $("#pSub").textContent=open?("فُتحت "+n2a(open)+" بطاقة من "+n2a(D.p.length)+". المس البطاقة لتقلبها."):"تنفتح البطاقات واحدة بعد أخرى مع القراءة.";
-  renderLegend();observe();
-}
-function renderLegend(){
-  var h='<summary>'+ico("chess")+'<span>قصّة القطع على الرقعة</span></summary><p class="muted small" style="margin:8px 0 12px">كلّ شخصيّة في الجزء الأوّل تقابلها قطعة على رقعة الشطرنج. اقلب بطاقتها لتعرف قطعتها. الأبيض والأسود لونان على الرقعة فقط، ولا يدلّان على الخير والشرّ.</p>';
-  Object.keys(ROLE).forEach(function(k){
-    var who=D.p.filter(function(c){return c.at<=S.r&&c.piece.indexOf(k)===0}).map(function(c){return '<em>'+esc(firstName(c).split(" ")[0])+'</em>'}).join("");
-    h+='<div class="lg"><span class="gl">'+ROLE[k][1]+'︎</span><div><b>'+k+'</b><p>'+ROLE[k][2]+'</p>'+(who?'<div class="who">'+who+'</div>':'')+'</div></div>';
-  });
-  $("#legend").innerHTML=h;
+  observe();
 }
 /* 3D tilt on touch / mouse */
 function tilt(el,strong){
@@ -148,6 +140,8 @@ function renderBlack(){
   $("#drawBtn").onclick=draw;$("#folder").onclick=draw;
 }
 function bindPapers(){
+  $$("#pile .paper").forEach(function(p,i,all){p.style.zIndex=all.length-i;p.onclick=function(e){if(e.target.closest("textarea,a,button"))return;if(i!==0)return;
+    p.classList.add("back");buzz(10);setTimeout(function(){S.bfDrawn=Math.max(0,(S.bfDrawn||1)-1);save();renderBlack()},520)}});
   var ta=$("#theory");if(ta&&!ta._b){ta._b=1;ta.value=S.theory||"";ta.oninput=function(){S.theory=ta.value;save()};
     ta.onclick=function(e){e.stopPropagation()};
     $("#copyTh").onclick=function(){var t=ta.value.trim();if(!t){toast("اكتب شيئًا أوّلًا");return}

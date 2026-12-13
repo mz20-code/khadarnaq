@@ -339,3 +339,17 @@ textarea{width:100%;min-height:120px;border-radius:14px;padding:12px;font:16px/1
 .paper .btns{display:flex;gap:8px;flex-wrap:wrap}
 .paper.fresh{animation:slideOut .9s cubic-bezier(.2,.9,.2,1) both}
 @keyframes slideOut{0%{opacity:0;transform:translateY(-260px) rotate(calc(var(--rot) - 8deg)) scale(.9)}60%{opacity:1}100%{opacity:1;transform:translateY(0) rotate(var(--rot)) scale(1)}}
+/* v16 */
+.fb .rows{overflow:hidden;flex:none;margin-top:10px;font-size:.8em}
+.fb .row{grid-template-columns:1fr;gap:1px;padding:7px 0}
+.fb .row b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fb .tg{font-size:.9em}
+.pile{display:grid;justify-items:center}
+.pile .paper{grid-area:1/1;cursor:pointer}
+.paper.back{animation:backIn .5s ease-in forwards}
+@keyframes backIn{to{opacity:0;transform:translateY(-300px) rotate(var(--rot)) scale(.85)}}
+.fb .stamp{display:none}
+.fb .rows{font-size:.72em;margin-top:6px}
+.fb .row{padding:4px 0}
+.fb .row b{-webkit-line-clamp:2}
+.fb h3{margin-top:6px}
