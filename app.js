@@ -76,7 +76,7 @@ function renderPeople(){
       '<div class="ff'+(blur?" blur":"")+'"><img loading="lazy" src="'+(on?img(c):"img/p/"+c.id+"-b.webp")+'" alt="">'+
       '<div class="top2"><span>بطاقة رقم '+c.no+'</span><i class="chip"></i></div>'+
       (fresh?'<span class="nw">'+(isNew(c.at)?"جديد":"تحديث")+'</span>':'')+
-      (on?'<div class="bot"><b>'+esc(firstName(c))+'</b><small>«'+esc(c.g)+'»</small><div class="mrz">'+mrz(c,1)+'</div></div><span class="tapme">'+ico("flip")+'</span>'
+      (on?'<div class="bot"><b>'+esc(firstName(c))+'</b><small>«'+esc(c.g)+'»</small><div class="mrz">'+mrz(c,1)+'</div></div><span class="tapme">'+ico("flip")+'</span><i class="holo"></i>'
          :'<div class="lockmsg">'+ico("lock")+'<span>'+afterN(c.at)+'</span></div>')+'</div>';
     if(on){
       var rows=c.idn.filter(function(r){return ["العمر","المهنة","العمل","المدينة"].indexOf(r[0])>-1}).map(function(r){return r[0]==="المدينة"&&r[1].indexOf("،")>-1?[r[0],r[1].split("،")[0],r[2]]:r}).map(function(r){var at=r[2]==null?c.at:r[2];
@@ -103,19 +103,24 @@ function tilt(el,strong){
 }
 
 /* ---------- black file ---------- */
+function mrow(k,v){return '<div class="mr"><span>'+k+'</span><b>'+v+'</b></div>'}
+function mh(t){return '<div class="mh">'+t+'</div>'}
+function note(t){return '<p class="nt">'+esc(t)+'</p>'}
 function papers(){
-  var B=D.b,P=[];
-  P.push(['الدفعة الثالثة','<div class="bt">'+B.batch.map(function(r){return '<div class="'+(r[0]==="٠٩"?"hot":"")+'"><b>'+r[0]+'</b><span>'+esc(r[1])+'</span></div>'}).join("")+'</div>']);
-  P.push(['الأذرع','<p>'+esc(B.arms)+'</p>']);
-  P.push(['الرأس','<p>'+esc(B.head)+'</p>']);
-  P.push(['يوسف','<p>'+esc(B.youssef)+'</p>']);
-  P.push(['آسر','<p>'+esc(B.aser)+'</p>']);
-  P.push(['رحلتك','<div class="counter lt"><div><b>'+n2a(days(S.start,S.done))+'</b><span>يوم قراءة</span></div><div><b>'+n2a(LAST)+'</b><span>فصلًا</span></div><div><b>'+n2a(D.p.length)+'</b><span>بطاقة</span></div></div>']);
-  P.push(['نظريّتك','<p class="small">مَن ٠٩؟ مَن الرأس؟ ولماذا اسم آسر في الصفحة الأخيرة؟ اكتب نظريّتك؛ تُحفظ على هاتفك.</p><textarea id="theory" placeholder="أظنّ أنّ…"></textarea><div class="btns"><button class="btn ghost" id="copyTh">انسخ</button><a class="btn" href="'+IG+'" target="_blank" rel="noopener">أرسلها على إنستغرام</a></div>']);
-  P.push(['الجزء الثاني','<p style="text-align:center">الخيط لم ينقطع. قريبًا.</p><div style="text-align:center"><a class="btn" href="'+IG+'" target="_blank" rel="noopener">تابِع لتكون أوّل من يعرف</a></div>']);
+  var P=[];
+  P.push(['ملفّ مريض','يوسف','',mrow("العمر عند الإدخال","ثلاث ساعات")+mrow("الفحص العامّ","حديث الولادة، الحالة العامّة مستقرّة")+mrow("العينان","قزحيّة زرقاء في الجهتين")+mh("الانطباع")+note("لا شكوى حاليّة. يُراقَب.")]);
+  P.push(['تقرير فحص حركيّ','يوسف','',mrow("بند الفحص","نمط المشي")+mrow("النتيجة","مطابق لنمط مشي كنان")+mh("المتابعة")+note("تتوقّف الآثار في منتصف الطريق، ولا يمكن تتبّعها أكثر.")+mh("التوصية")+note("إعادة الفحص.")]);
+  P.push(['ملفّ مريض','آسر','',mrow("الشكوى","طنين في الأذن يوقظه من النوم، مع شعور جازم بوجود حريق")+mrow("الفحص اليدويّ","قبضة شديدة، يمسك الأشياء كأنّها ستهرب")+mh("الانطباع")+note("قلق ليليّ مزمن.")+mh("التوصية")+note("متابعة.")]);
+  P.push(['تقرير ملاحظة سلوكيّة','آسر','',mrow("ملاحظة","يتعرّف عليه رجال لم يلتقوه، وينظرون إليه كأنّهم عرفوه صغيرًا")+mh("كلامه عند المقابلة")+'<div class="mq">«لست في ورقتي… أنت في ورقة غيري»</div>'+mh("الانطباع")+note("لا يوجد تشخيص مؤكّد.")]);
+  P.push(['تقرير مجهول','الرأس','',mrow("الصورة","لا صورة، ولا وجه")+mrow("الصوت","هادئ، لا يمكن تحديد عمره")+mrow("العينان","زرقاوان، تلمعان بلا مصدر ضوء")+mh("ملاحظة مسجّلة")+'<div class="mq">«الشجرة التي تمدّ جذرًا نحو البئر تُقطع»</div>']);
+  P.push(['موعد المراجعة','الجزء الثاني','fin','<p class="fu">الخيط لم ينقطع.</p><p class="fu s">كن أوّل من يعرف.</p><div style="text-align:center;margin-top:14px"><a class="btn" href="'+IG+'" target="_blank" rel="noopener">تابِع على إنستغرام</a></div>']);
   return P;
 }
-function paperHTML(p,i,fresh){var rot=((i*53)%7-3)*.7;return '<div class="paper'+(fresh?" fresh":"")+'" style="--rot:'+rot+'deg"><span class="stamp2">سرّيّ</span><span class="pn">ورقة '+n2a(i+1)+'</span><h3>'+esc(p[0])+'</h3>'+p[1]+'</div>'}
+function paperHTML(p,i,fresh){var rot=((i*53)%7-3)*.6;
+  var bar='';for(var k=0;k<34;k++)bar+='<i style="width:'+(1+(k*7)%3)+'px"></i>';
+  return '<div class="paper med'+(fresh?" fresh":"")+(p[2]?" "+p[2]:"")+'" style="--rot:'+rot+'deg"><span class="clip"></span>'+
+  '<div class="mhd"><svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="currentColor"/></svg><div><b>'+p[0]+'</b><small>سجلّ سرّيّ · رقم '+n2a(1000+i*37)+'</small></div></div>'+
+  '<h3>'+esc(p[1])+'</h3>'+p[3]+'<div class="mbar">'+bar+'</div><span class="mstamp">سرّيّ</span></div>'}
 function folderHTML(state,sub){
   return '<div class="folder '+state+'" id="folder"><div class="fback"></div><div class="fsheet"></div><div class="fsheet s2"></div><div class="fcover"><div class="emb"><svg viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width=".7"><circle cx="50" cy="50" r="6"/><circle cx="50" cy="50" r="14"/><circle cx="50" cy="50" r="23"/><circle cx="50" cy="50" r="33"/><circle cx="50" cy="50" r="44"/><path d="M50 6V94M6 50H94M19 19L81 81M81 19L19 81"/></g></svg></div><h2>الملفّ الأسود</h2><div class="seal'+(state==="lock"?" lk":"")+'" id="sealBtn">'+ico("lock")+'</div>'+(sub||"")+'</div></div>';
 }
@@ -127,21 +132,22 @@ function renderBlack(){
     el.innerHTML=folderHTML("sealed",'<p class="fp">أنهيت الجزء الأوّل. المس الختم لتكسره.</p>');
     $("#folder").onclick=function(){buzz([20,30,60]);S.opened=1;S.bfDrawn=0;if(!S.done)S.done=Date.now();save();shot();renderBlack()};return}
   var P=papers(),n=Math.min(S.bfDrawn||0,P.length);
-  var h=folderHTML("open")+'<div class="draw"><button class="btn red" id="drawBtn"'+(n>=P.length?' hidden':'')+'>'+(n?"اسحب الورقة التالية":"اسحب أوّل ورقة")+'</button><p class="small muted" id="drawInfo">'+(n>=P.length?"هذه كلّ الأوراق.":"الأوراق: "+n2a(n)+" من "+n2a(P.length))+'</p></div><div class="pile" id="pile">';
+  var h=folderHTML("open")+'<p class="small muted" id="drawInfo" style="text-align:center;margin:0 0 12px"></p><div class="pile" id="pile">';
   for(var i=0;i<n;i++)h+=paperHTML(P[i],i,false);
   h+='</div>';
   el.innerHTML=h;bindPapers();
   function draw(){var k=S.bfDrawn||0;if(k>=P.length)return;buzz([14,20,30]);S.bfDrawn=k+1;save();
     var f=$("#folder");f.classList.remove("pulse");void f.offsetWidth;f.classList.add("pulse");
     $("#pile").insertAdjacentHTML("afterbegin",paperHTML(P[k],k,true));bindPapers();
-    var left=P.length-S.bfDrawn;$("#drawInfo").textContent=left?"الأوراق: "+n2a(S.bfDrawn)+" من "+n2a(P.length):"هذه كلّ الأوراق.";
-    if(!left)$("#drawBtn").hidden=true;else $("#drawBtn").textContent="اسحب الورقة التالية";
+    updInfo();
     var pp=$("#pile .paper");if(pp)setTimeout(function(){pp.scrollIntoView({behavior:"smooth",block:"center"})},350)}
-  $("#drawBtn").onclick=draw;$("#folder").onclick=draw;
+  $("#folder").onclick=draw;updInfo();
 }
+function updInfo(){var el=$("#drawInfo");if(el)el.textContent=(S.bfDrawn||0)?n2a(S.bfDrawn)+" / "+n2a(papers().length):""}
 function bindPapers(){
-  $$("#pile .paper").forEach(function(p,i,all){p.style.zIndex=all.length-i;p.onclick=function(e){if(e.target.closest("textarea,a,button"))return;if(i!==0)return;
-    p.classList.add("back");buzz(10);setTimeout(function(){S.bfDrawn=Math.max(0,(S.bfDrawn||1)-1);save();renderBlack()},520)}});
+  $$("#pile .paper").forEach(function(p,i,all){p.style.zIndex=all.length-i;p.onclick=function(e){if(e.target.closest("textarea,a,button"))return;
+    var top=$("#pile .paper:not(.back)");if(p!==top)return;
+    p.classList.add("back");buzz(10);S.bfDrawn=Math.max(0,(S.bfDrawn||1)-1);save();updInfo();setTimeout(function(){p.style.display="none"},520)}});
   var ta=$("#theory");if(ta&&!ta._b){ta._b=1;ta.value=S.theory||"";ta.oninput=function(){S.theory=ta.value;save()};
     ta.onclick=function(e){e.stopPropagation()};
     $("#copyTh").onclick=function(){var t=ta.value.trim();if(!t){toast("اكتب شيئًا أوّلًا");return}

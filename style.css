@@ -353,3 +353,33 @@ textarea{width:100%;min-height:120px;border-radius:14px;padding:12px;font:16px/1
 .fb .row{padding:4px 0}
 .fb .row b{-webkit-line-clamp:2}
 .fb h3{margin-top:6px}
+/* medical papers */
+.paper.med{background:#f7f8f5;color:#1d2b2a;padding:16px 16px 14px;border-radius:2px;
+  background-image:repeating-linear-gradient(180deg,transparent 0 27px,rgba(40,90,110,.08) 27px 28px);box-shadow:0 8px 22px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.12)}
+.paper.med .clip{position:absolute;top:-8px;left:22px;width:16px;height:34px;border:3px solid #9aa3a8;border-radius:8px;border-bottom-color:transparent;transform:rotate(4deg)}
+.paper.med .mhd{display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:2px solid #2f6f86;color:#2f6f86}
+.paper.med .mhd svg{width:28px;height:28px;flex:none}
+.paper.med .mhd b{display:block;font:700 1em "Reem Kufi",sans-serif;letter-spacing:.3px}
+.paper.med .mhd small{font-size:.7em;color:#5a6e72}
+.paper.med h3{font:700 1.5em "Reem Kufi",sans-serif;color:#17303a;margin:10px 0 6px;border:0}
+.paper.med .mr{display:grid;grid-template-columns:96px 1fr;gap:8px;padding:4px 0;border-bottom:1px solid rgba(40,90,110,.25);font-size:.88em}
+.paper.med .mr span{color:#5a6e72}.paper.med .mr b{font-weight:600;color:#1d2b2a}
+.paper.med .mh{margin-top:10px;font:600 .8em "Reem Kufi",sans-serif;color:#2f6f86;letter-spacing:.5px}
+.paper.med .nt{margin:4px 0;font-size:.98em;line-height:1.9;color:#14202a;font-family:"Noto Naskh Arabic",serif}
+.paper.med .mq{margin-top:10px;padding:8px 10px;border-right:3px solid #a3170c;background:rgba(163,23,12,.06);font-size:.95em;line-height:1.8;color:#6b0f08}
+.paper.med .mbar{display:flex;gap:2px;height:26px;margin-top:14px;direction:ltr;opacity:.75}.paper.med .mbar i{display:block;background:#1d2b2a;height:100%}
+.paper.med .mstamp{position:absolute;bottom:34px;left:14px;transform:rotate(-12deg);border:2px solid rgba(170,20,10,.5);color:rgba(170,20,10,.5);font:700 1em "Reem Kufi",sans-serif;padding:0 8px;border-radius:4px}
+.paper.med .fu{margin:12px 0 0;font:700 1.4em "Reem Kufi",sans-serif;text-align:center;color:#17303a}.paper.med .fu.s{font-size:1.1em;color:#a3170c;margin-top:4px}
+.paper.med.fin .mr{display:none}
+/* realistic ID card */
+.ff,.fb{border-radius:12px;box-shadow:0 10px 22px rgba(0,0,0,.6),inset 0 0 0 1.5px rgba(255,255,255,.14)}
+.ff:before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:12px;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 42%,transparent 54%),repeating-radial-gradient(circle at 80% 30%,rgba(255,255,255,.05) 0 1px,transparent 1px 4px)}
+.ff:after{border-radius:12px}
+.holo{position:absolute;z-index:4;right:10px;bottom:46px;width:34px;height:34px;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 0deg,#ff7ad9,#7af0ff,#fff59a,#9aff9f,#ff7ad9);opacity:.55;mix-blend-mode:screen;filter:blur(.3px);animation:holo 6s linear infinite}
+@keyframes holo{to{transform:rotate(360deg)}}
+.fb{background:repeating-radial-gradient(circle at 20% 0%,rgba(231,194,122,.08) 0 1px,transparent 1px 5px),repeating-radial-gradient(circle at 90% 100%,rgba(231,194,122,.07) 0 1px,transparent 1px 6px),linear-gradient(160deg,#2a1a10,#0e0404)}
+.fb:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:12px;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.1) 46%,transparent 58%)}
+.fb .chip{width:30px;height:22px;border-radius:4px;background:repeating-linear-gradient(90deg,#d9b25f 0 3px,#a07a2c 3px 4px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
+.holo{bottom:auto;top:66px;right:10px;width:26px;height:26px}

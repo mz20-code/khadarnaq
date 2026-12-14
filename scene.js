@@ -103,7 +103,11 @@ export function startScene(canvas, opts = {}) {
   knightG.translate(0, 0, -.13);
   const knightBase = Lt([...baseP, new THREE.Vector2(.32, .34), new THREE.Vector2(0, .36)]);
 
-  const blackMat = new THREE.MeshPhysicalMaterial({ color: 0x0d0a0a, roughness: 0.14, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 2 });
+  const woodTex = (() => { const c = document.createElement("canvas"); c.width = 256; c.height = 512; const g = c.getContext("2d");
+    g.fillStyle = "#1a0f0a"; g.fillRect(0, 0, 256, 512);
+    for (let i = 0; i < 260; i++) { const x = Math.random() * 256, w = .5 + Math.random() * 2; g.fillStyle = "rgba(" + (60 + Math.random() * 50 | 0) + "," + (30 + Math.random() * 25 | 0) + ",18," + (.1 + Math.random() * .25) + ")"; g.fillRect(x, 0, w, 512); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; })();
+  const blackMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: woodTex, roughness: 0.22, metalness: 0.0, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.6 });
   const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xf2f6ff, roughness: 0.03, metalness: 0, transmission: 1, thickness: 0.4, ior: 1.45,
     attenuationColor: new THREE.Color(0xe6eeff), attenuationDistance: 6, envMapIntensity: 3.2, clearcoat: 1,
     emissive: new THREE.Color(0x3a4c70), emissiveIntensity: 0.18, transparent: true, opacity: 0.9 });
@@ -128,6 +132,8 @@ export function startScene(canvas, opts = {}) {
       grp.add(crown(type, mat));
       if (type === "king" && mat === blackMat) { const ring = new THREE.Mesh(new THREE.TorusGeometry(.2, .018, 12, 40), goldMat); ring.rotation.x = Math.PI / 2; ring.position.y = 1.1; grp.add(ring); }
     }
+    const felt = new THREE.Mesh(new THREE.CylinderGeometry(.47, .47, .025, 48), new THREE.MeshStandardMaterial({ color: 0x0c2a1a, roughness: 1 })); felt.position.y = .012; grp.add(felt);
+    if (type !== "pawn" && mat === blackMat) { [0.2, 0.3].forEach(y => { const r = new THREE.Mesh(new THREE.TorusGeometry(.33 - y * .08, .014, 10, 48), goldMat); r.rotation.x = Math.PI / 2; r.position.y = y + .05; grp.add(r); }); }
     grp.scale.setScalar(scale); scene.add(grp); return grp;
   }
   const pieces = [];
