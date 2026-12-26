@@ -126,9 +126,9 @@ export async function startStage(cv,opt){
   size();addEventListener("resize",size);
 
   /* مسار الكاميرا: مركز x، مركز y، ارتفاع الكادر */
-  const path=()=>{const ar=w/h;return ar<1
+  const path=()=>{const ar=w/h,n=cl((1.85-ar)/.5);return ar<1.2
     ?[[0,.735,.5,1],[.5,.72,.5,.98],[1.35,.236,.6,.74],[2.3,.236,.62,.46],[3,.236,.6,.13]]
-    :[[0,.72,.515,.6],[.5,.7,.515,.62],[1.35,.24,.56,.66],[2.3,.235,.62,.42],[3,.235,.6,.1]]};
+    :[[0,.72-.085*n,.515,.6+.06*n],[.5,.7-.065*n,.515,.62+.04*n],[1.35,.24,.56,.66],[2.3,.235,.62,.42],[3,.235,.6,.1]]};
   const camAt=p=>{const K=path();let i=0;while(i<K.length-2&&p>K[i+1][0])i++;const A=K[i],B=K[i+1],t=ss(0,1,cl((p-A[0])/(B[0]-A[0])));
     const ar=w/h/1.5094;let z=Math.min(lerp(A[3],B[3],t),.97,.97/ar);const hx=z*ar/2+.012,hy=z/2+.004;
     return[cl(lerp(A[1],B[1],t),hx,1-hx),cl(lerp(A[2],B[2],t),hy,1-hy),z]};
