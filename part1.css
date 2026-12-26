@@ -8,7 +8,7 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font-family:"Noto Naskh Arabic",serif;font-size:calc(17px*var(--fs));line-height:1.8;overflow-x:hidden;min-height:100svh}
+body{font-family:Plex,Tahoma,sans-serif;font-size:calc(17px*var(--fs));line-height:1.8;overflow-x:hidden;min-height:100svh}
 a{color:inherit}
 button{font:inherit;color:inherit}
 svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -16,25 +16,25 @@ canvas#bg{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:-3
 .veil{position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,rgba(7,2,2,.72),rgba(7,2,2,.86) 40%,rgba(7,2,2,.93))}
 .grain{position:fixed;inset:-50%;z-index:-1;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(4) infinite}
 @keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
-.gold{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gold{color:var(--g1)}
 
 /* header */
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
   background:linear-gradient(180deg,rgba(7,2,2,.95),rgba(7,2,2,.75));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .thumb img{width:34px;height:48px;object-fit:cover;border-radius:5px;display:block;box-shadow:0 4px 12px #000}
-.ttl{flex:1}.ttl b{display:block;font-size:1.02em;line-height:1.3;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ttl{flex:1}.ttl b{display:block;font-size:1.02em;line-height:1.3;color:var(--g1)}
 .ttl span{display:block;font-size:.74em;color:var(--ink2);line-height:1.4}
 .ring{position:relative;width:44px;height:44px}
 .ring svg{width:44px;height:44px;transform:rotate(-90deg)}
 .ring circle{stroke:rgba(255,255,255,.1);stroke-width:3.5}
 .ring #ringBar{stroke:url(#none);stroke:var(--g2);stroke-dasharray:119.4;stroke-dashoffset:119.4;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 4px var(--g3))}
-.ring span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 11px "Reem Kufi",sans-serif;color:var(--g1)}
+.ring span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 11px Plex,Tahoma,sans-serif;color:var(--g1)}
 .ib{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--panel);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;color:var(--g2)}
 
 main{max-width:620px;margin:0 auto;padding:14px 16px calc(150px + env(safe-area-inset-bottom))}
 .sec{display:none}.sec.act{display:block;animation:secIn .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes secIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-h2.sh{font-family:"Reem Kufi",sans-serif;font-size:1.7em;margin:10px 0 0;line-height:1.3;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2.sh{font-family:Plex,Tahoma,sans-serif;font-size:1.7em;margin:10px 0 0;line-height:1.3;color:var(--g1)}
 .sub{color:var(--ink2);margin:2px 0 16px;font-size:.92em}
 .muted{color:var(--ink2)}.small{font-size:.84em}
 footer{text-align:center;color:var(--dim);font-size:.8em;padding:30px 0 0}
@@ -59,8 +59,8 @@ footer{text-align:center;color:var(--dim);font-size:.8em;padding:30px 0 0}
 .hero.shot{animation:shake .45s}
 @keyframes shake{20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-2px,1px)}80%{transform:translate(2px,0)}}
 .heroTxt{position:absolute;inset:auto 0 0 0;padding:18px 18px 16px;z-index:3}
-.heroTxt .k{font:500 .8em "Reem Kufi",sans-serif;color:var(--red);letter-spacing:.3px}
-.heroTxt h3{margin:0;font-size:1.55em;line-height:1.35;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.heroTxt .k{font:500 .8em Plex,Tahoma,sans-serif;color:var(--red);}
+.heroTxt h3{margin:0;font-size:1.55em;line-height:1.35;color:var(--g1)}
 .heroTxt p{margin:4px 0 0;font-size:.92em;color:var(--ink);text-shadow:0 2px 10px #000}
 
 /* chapters timeline */
@@ -68,7 +68,7 @@ footer{text-align:center;color:var(--dim);font-size:.8em;padding:30px 0 0}
 .tlc:before{content:"";position:absolute;right:11px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--g3),rgba(201,151,74,.15) 60%,transparent)}
 .chi{position:relative;margin:0 0 12px;padding:14px 16px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(6px)}
 .chi:before{content:"";position:absolute;right:-25px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--g2);box-shadow:0 0 10px var(--g3)}
-.chi .no{font:700 .78em "Reem Kufi",sans-serif;color:var(--g3)}
+.chi .no{font:700 .78em Plex,Tahoma,sans-serif;color:var(--g3)}
 .chi h4{margin:0;font-size:1.06em;line-height:1.5}
 .chi p{margin:2px 0 0;font-size:.88em;color:var(--ink2)}
 .heat{display:inline-flex;gap:3px;margin-top:6px}.heat i{width:14px;height:4px;border-radius:3px;background:rgba(255,255,255,.1)}.heat i.on{background:var(--red);box-shadow:0 0 6px var(--red)}
@@ -78,17 +78,17 @@ footer{text-align:center;color:var(--dim);font-size:.8em;padding:30px 0 0}
 .chi.lock{background:rgba(18,5,4,.6)}.chi.lock:before{background:#2a1512;box-shadow:none}
 .redact{display:inline-block;height:.9em;border-radius:3px;background:linear-gradient(90deg,#1b0b09,#2b1310,#1b0b09);background-size:200% 100%;animation:shim 2.2s linear infinite;vertical-align:middle}
 @keyframes shim{to{background-position:-200% 0}}
-.pill{display:inline-block;font:500 .72em "Reem Kufi",sans-serif;padding:1px 10px;border-radius:20px;border:1px solid var(--line2);color:#ff9b80}
+.pill{display:inline-block;font:500 .72em Plex,Tahoma,sans-serif;padding:1px 10px;border-radius:20px;border:1px solid var(--line2);color:#ff9b80}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:15px;border:0;cursor:pointer;text-decoration:none;
-  font:700 1em "Noto Naskh Arabic",serif;color:#1a0703;background:linear-gradient(180deg,var(--g1),var(--g2) 50%,var(--g3));box-shadow:0 10px 26px rgba(255,70,30,.25),inset 0 1px 0 #fff8;transition:transform .15s}
+  font:700 1em Plex,Tahoma,sans-serif;color:#1a0703;background:linear-gradient(180deg,var(--g1),var(--g2) 50%,var(--g3));box-shadow:0 10px 26px rgba(255,70,30,.25),inset 0 1px 0 #fff8;transition:transform .15s}
 .btn:active{transform:scale(.96)}
 .btn.ghost{background:var(--panel2);color:var(--g1);border:1px solid var(--line);box-shadow:none}
 .btn.red{background:linear-gradient(180deg,#ff6a45,#d72a12);color:#fff;box-shadow:0 10px 26px rgba(255,59,31,.35)}
 .btn svg{font-size:1.2em}
 .fab{position:fixed;z-index:31;left:50%;transform:translateX(-50%);bottom:calc(82px + env(safe-area-inset-bottom));display:none;align-items:center;gap:8px;
-  height:54px;padding:0 26px;border-radius:30px;border:0;cursor:pointer;font:700 1em "Noto Naskh Arabic",serif;color:#1a0703;
+  height:54px;padding:0 26px;border-radius:30px;border:0;cursor:pointer;font:700 1em Plex,Tahoma,sans-serif;color:#1a0703;
   background:linear-gradient(180deg,var(--g1),var(--g2) 50%,var(--g3));box-shadow:0 12px 30px rgba(0,0,0,.6),0 0 30px rgba(255,90,40,.35);white-space:nowrap}
 .fab svg{font-size:1.3em;stroke-width:2.6}
 .fab.show{display:inline-flex;animation:fabIn .5s cubic-bezier(.2,1.4,.4,1)}
@@ -115,14 +115,14 @@ footer{text-align:center;color:var(--dim);font-size:.8em;padding:30px 0 0}
 .idc:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,2,2,.97) 4%,rgba(7,2,2,.55) 32%,transparent 55%),
   linear-gradient(115deg,transparent 30%,rgba(255,255,255,.14) 45%,rgba(255,210,150,.08) 50%,transparent 62%);background-size:100% 100%,250% 100%;animation:holo 5s ease-in-out infinite}
 @keyframes holo{0%,100%{background-position:0 0,120% 0}50%{background-position:0 0,-30% 0}}
-.idc .top2{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:8px 10px;font:500 .66em "Reem Kufi",sans-serif;color:var(--g1);
+.idc .top2{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:8px 10px;font:500 .66em Plex,Tahoma,sans-serif;color:var(--g1);
   background:linear-gradient(180deg,rgba(7,2,2,.85),transparent)}
 .idc .top2 .chip{width:22px;height:16px;border-radius:3px;background:linear-gradient(135deg,var(--g1),var(--g3));box-shadow:inset 0 0 0 1px rgba(0,0,0,.3)}
 .idc .bot{position:absolute;bottom:0;left:0;right:0;z-index:2;padding:10px 12px 12px}
-.idc .bot b{display:block;font-size:1.12em;line-height:1.35;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.idc .bot b{display:block;font-size:1.12em;line-height:1.35;color:var(--g1)}
 .idc .bot small{display:block;font-size:.74em;color:var(--ink2);line-height:1.5}
 .idc .bot .mrz{margin-top:6px;font:500 .55em monospace;letter-spacing:1.5px;color:rgba(231,194,122,.45);direction:ltr;text-align:left;white-space:nowrap;overflow:hidden}
-.idc .nw{position:absolute;top:34px;left:8px;z-index:3;font:500 .62em "Reem Kufi",sans-serif;background:var(--red);color:#fff;border-radius:20px;padding:1px 9px;box-shadow:0 0 12px var(--red)}
+.idc .nw{position:absolute;top:34px;left:8px;z-index:3;font:500 .62em Plex,Tahoma,sans-serif;background:var(--red);color:#fff;border-radius:20px;padding:1px 9px;box-shadow:0 0 12px var(--red)}
 .idc.blur .bot b{color:transparent;background:none}
 .idc .lockmsg{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink2);font-size:.8em;text-align:center;padding:0 10px}
 .idc .lockmsg svg{font-size:28px;color:var(--g3)}
@@ -152,14 +152,14 @@ footer{text-align:center;color:var(--dim);font-size:.8em;padding:30px 0 0}
 .idcard .ph.blur img{filter:blur(12px) brightness(.45);transform:scale(1.15);animation:none}
 .idcard .ph .scan{position:absolute;left:0;right:0;height:26%;background:linear-gradient(180deg,transparent,rgba(255,90,40,.28),transparent);animation:scan 2.8s linear infinite}
 @keyframes scan{from{top:-30%}to{top:105%}}
-.idcard .hd{font:500 .66em "Reem Kufi",sans-serif;color:var(--g2);display:flex;justify-content:space-between;align-items:center;gap:6px}
+.idcard .hd{font:500 .66em Plex,Tahoma,sans-serif;color:var(--g2);display:flex;justify-content:space-between;align-items:center;gap:6px}
 .idcard .hd .chip{width:26px;height:19px;border-radius:4px;background:linear-gradient(135deg,var(--g1),var(--g3));flex:none}
-.idcard h3{margin:4px 0 0;font-size:1.6em;line-height:1.25;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.idcard h3{margin:4px 0 0;font-size:1.6em;line-height:1.25;color:var(--g1)}
 .idcard .tg{font-size:.82em;color:#ff9b80}
 .idcard dl{margin:8px 0 0;font-size:.76em;line-height:1.55}
 .idcard dt{color:var(--dim);font-size:.85em}.idcard dd{margin:0 0 4px;color:var(--ink)}
 .idcard .mrz{grid-column:1/-1;font:500 .62em monospace;letter-spacing:2px;color:rgba(231,194,122,.5);direction:ltr;text-align:left;white-space:nowrap;overflow:hidden;border-top:1px dashed rgba(231,194,122,.2);padding-top:8px}
-.stamp{position:absolute;left:12px;bottom:34px;transform:rotate(-14deg);border:2px solid rgba(255,59,31,.85);color:var(--red);border-radius:6px;padding:0 10px;font:700 .8em "Reem Kufi",sans-serif;opacity:.85;animation:stampIn .5s .7s both}
+.stamp{position:absolute;left:12px;bottom:34px;transform:rotate(-14deg);border:2px solid rgba(255,59,31,.85);color:var(--red);border-radius:6px;padding:0 10px;font:700 .8em Plex,Tahoma,sans-serif;opacity:.85;animation:stampIn .5s .7s both}
 @keyframes stampIn{from{transform:rotate(-14deg) scale(2.4);opacity:0}}
 
 .pgtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -2px 10px;padding:2px}
@@ -169,7 +169,7 @@ footer{text-align:center;color:var(--dim);font-size:.8em;padding:30px 0 0}
 .pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px}
 .pages::-webkit-scrollbar{display:none}
 .pg{flex:0 0 100%;scroll-snap-align:start;padding:16px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line);min-height:180px}
-.pg h4{margin:0 0 8px;font:700 .95em "Reem Kufi",sans-serif;color:var(--g2)}
+.pg h4{margin:0 0 8px;font:700 .95em Plex,Tahoma,sans-serif;color:var(--g2)}
 .row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed rgba(231,194,122,.14);font-size:.92em}
 .row span{color:var(--dim);flex:none}.row b{font-weight:600;text-align:left}
 .li{position:relative;padding:8px 14px 8px 0;font-size:.94em;border-bottom:1px dashed rgba(231,194,122,.1)}
@@ -181,24 +181,24 @@ footer{text-align:center;color:var(--dim);font-size:.8em;padding:30px 0 0}
 .quote:before{content:"”";position:absolute;top:-14px;left:12px;font-size:3.5em;color:rgba(231,194,122,.18);font-family:serif}
 .quote small{display:block;color:var(--dim);font-size:.6em;margin-top:6px}
 .hq{padding:12px 14px;border-radius:12px;border:1px dashed rgba(255,59,31,.45);background:rgba(255,59,31,.06);margin-bottom:8px}
-.hq span{display:block;font:500 .7em "Reem Kufi",sans-serif;color:#ff9b80}
+.hq span{display:block;font:500 .7em Plex,Tahoma,sans-serif;color:#ff9b80}
 .dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
 .dots i{width:6px;height:6px;border-radius:6px;background:rgba(255,255,255,.18);transition:all .3s}.dots i.on{width:20px;background:var(--g2)}
 
 /* files */
 .doc{position:relative;margin:0 0 14px;padding:18px 16px 14px;border-radius:6px 18px 18px 18px;background:linear-gradient(180deg,rgba(40,12,9,.88),rgba(18,5,4,.9));border:1px solid var(--line);box-shadow:0 12px 26px #0009}
-.doc .tab{position:absolute;top:-12px;right:14px;font:500 .7em "Reem Kufi",sans-serif;padding:1px 10px;border-radius:6px 6px 0 0;background:#2a0b08;border:1px solid var(--line);border-bottom:0;color:var(--g2)}
-.doc h4{margin:0 0 6px;font-size:1.12em;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.doc .tab{position:absolute;top:-12px;right:14px;font:500 .7em Plex,Tahoma,sans-serif;padding:1px 10px;border-radius:6px 6px 0 0;background:#2a0b08;border:1px solid var(--line);border-bottom:0;color:var(--g2)}
+.doc h4{margin:0 0 6px;font-size:1.12em;color:var(--g1)}
 .doc p{margin:0 0 6px;font-size:.94em}
 .doc .lay{border-top:1px dashed rgba(231,194,122,.16);padding-top:8px;margin-top:8px}
 .doc .lay small{display:block;color:var(--dim);font-size:.75em}
-.doc .new{position:absolute;top:12px;left:12px;font:700 .7em "Reem Kufi",sans-serif;color:var(--red);border:1.5px solid var(--red);border-radius:5px;padding:0 7px;transform:rotate(-8deg)}
+.doc .new{position:absolute;top:12px;left:12px;font:700 .7em Plex,Tahoma,sans-serif;color:var(--red);border:1.5px solid var(--red);border-radius:5px;padding:0 7px;transform:rotate(-8deg)}
 .doc.sealed{opacity:.6}
 .bars span{display:block;height:9px;border-radius:3px;margin:7px 0;background:#1e0b09}
 
 /* questions */
 .qq{display:flex;gap:12px;align-items:flex-start;margin:0 0 10px;padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
-.qq .m{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 .95em "Reem Kufi",sans-serif;color:var(--red);border:1.5px solid var(--red)}
+.qq .m{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 .95em Plex,Tahoma,sans-serif;color:var(--red);border:1.5px solid var(--red)}
 .qq.solved .m{color:var(--g2);border-color:var(--g2)}
 .qq.solved .qt{text-decoration:line-through;text-decoration-color:rgba(255,59,31,.7);color:var(--dim)}
 .qq .ans{display:block;color:var(--g1);font-size:.92em;margin-top:2px}
@@ -209,25 +209,25 @@ footer{text-align:center;color:var(--dim);font-size:.8em;padding:30px 0 0}
   background:radial-gradient(circle at 35% 30%,#d33a2c,#7a120a 60%,#3a0604);box-shadow:0 10px 30px #000,inset 0 -6px 14px rgba(0,0,0,.5),inset 0 4px 10px rgba(255,255,255,.15)}
 .seal.lk{animation:breathe 3s ease-in-out infinite}
 @keyframes breathe{50%{transform:scale(1.05);box-shadow:0 10px 40px rgba(255,59,31,.45),inset 0 -6px 14px rgba(0,0,0,.5)}}
-.black h2{font-family:"Reem Kufi",sans-serif;font-size:1.9em;margin:4px 0;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.black h2{font-family:Plex,Tahoma,sans-serif;font-size:1.9em;margin:4px 0;color:var(--g1)}
 .counter{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:10px;margin-top:16px}
 .counter div{padding:12px 6px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
-.counter b{display:block;font:700 1.6em "Reem Kufi",sans-serif;color:var(--g1);line-height:1.2}
+.counter b{display:block;font:700 1.6em Plex,Tahoma,sans-serif;color:var(--g1);line-height:1.2}
 .counter span{font-size:.74em;color:var(--ink2)}
 .bf{text-align:right;padding:22px 16px}
-.bf h3{font:700 1.05em "Reem Kufi",sans-serif;color:var(--g2);margin:22px 0 8px}
+.bf h3{font:700 1.05em Plex,Tahoma,sans-serif;color:var(--g2);margin:22px 0 8px}
 .bf p{margin:0;font-size:.96em}
 .bt{display:grid;gap:8px}
 .bt div{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:.92em}
-.bt b{font:700 1.15em "Reem Kufi",sans-serif;color:var(--g2);text-align:center}
+.bt b{font:700 1.15em Plex,Tahoma,sans-serif;color:var(--g2);text-align:center}
 .bt .hot{background:rgba(255,59,31,.1);border-color:var(--line2)}.bt .hot b{color:var(--red)}
 .bf ul{margin:0;padding:0 18px 0 0}.bf li{margin:4px 0;font-size:.94em}
-textarea{width:100%;min-height:120px;border-radius:14px;padding:12px;font:16px/1.7 "Noto Naskh Arabic",serif;color:var(--ink);background:rgba(0,0,0,.35);border:1px solid var(--line);resize:vertical}
+textarea{width:100%;min-height:120px;border-radius:14px;padding:12px;font:16px/1.7 Plex,Tahoma,sans-serif;color:var(--ink);background:rgba(0,0,0,.35);border:1px solid var(--line);resize:vertical}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.btns .btn{flex:1 1 150px}
 
 /* unlock */
 .unlock{text-align:center;padding-top:6px}
-.unlock .big{font:700 3.4em "Reem Kufi",sans-serif;line-height:1;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+.unlock .big{font:700 3.4em Plex,Tahoma,sans-serif;line-height:1;color:var(--g1);animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{from{transform:scale(.3);opacity:0}}
 .unlock h3{margin:6px 0 2px;font-size:1.3em}
 .unlock .faces{display:flex;justify-content:center;gap:10px;margin:14px 0 4px;flex-wrap:wrap}
@@ -240,9 +240,9 @@ textarea{width:100%;min-height:120px;border-radius:14px;padding:12px;font:16px/1
 
 /* picker & settings */
 .picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
-.picker button{min-height:46px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);cursor:pointer;font:700 .95em "Reem Kufi",sans-serif}
+.picker button{min-height:46px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);cursor:pointer;font:700 .95em Plex,Tahoma,sans-serif}
 .picker button.sel{background:linear-gradient(180deg,var(--g1),var(--g3));color:#1a0703}
-.picker button.wide{grid-column:1/-1;font-family:"Noto Naskh Arabic",serif}
+.picker button.wide{grid-column:1/-1;font-family:Plex,Tahoma,sans-serif}
 .set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .seg{display:flex;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
 .seg button{min-width:52px;min-height:44px;border:0;background:transparent;cursor:pointer;font-weight:700}
@@ -265,21 +265,21 @@ textarea{width:100%;min-height:120px;border-radius:14px;padding:12px;font:16px/1
 .ff img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter 1.2s ease,transform 1.2s ease}
 .ff.blur img{filter:blur(10px) saturate(.4) brightness(.45);transform:scale(1.15)}
 .ff:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(7,2,2,.97) 4%,rgba(7,2,2,.55) 32%,transparent 55%);box-shadow:inset 0 0 0 1px rgba(231,194,122,.35);border-radius:16px}
-.ff .top2{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:8px 10px;font:500 .66em "Reem Kufi",sans-serif;color:var(--g1);background:linear-gradient(180deg,rgba(0,0,0,.7),transparent)}
+.ff .top2{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:8px 10px;font:500 .66em Plex,Tahoma,sans-serif;color:var(--g1);background:linear-gradient(180deg,rgba(0,0,0,.7),transparent)}
 .ff .chip,.fb .chip{width:22px;height:16px;border-radius:3px;background:linear-gradient(135deg,var(--g1),var(--g3));display:inline-block}
 .ff .bot{position:absolute;bottom:0;left:0;right:0;z-index:2;padding:10px 12px 12px}
-.ff .bot b{display:block;font-size:1.12em;line-height:1.35;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ff .bot b{display:block;font-size:1.12em;line-height:1.35;color:var(--g1)}
 .ff .bot small{display:block;font-size:.74em;color:var(--ink2);line-height:1.5}
 .ff .bot .mrz{margin-top:6px;font:500 .55em monospace;letter-spacing:1.5px;color:rgba(231,194,122,.45);direction:ltr;text-align:left;white-space:nowrap;overflow:hidden}
-.ff .nw{position:absolute;top:34px;left:8px;z-index:3;font:500 .62em "Reem Kufi",sans-serif;background:var(--red);color:#fff;border-radius:20px;padding:1px 9px;box-shadow:0 0 12px var(--red)}
+.ff .nw{position:absolute;top:34px;left:8px;z-index:3;font:500 .62em Plex,Tahoma,sans-serif;background:var(--red);color:#fff;border-radius:20px;padding:1px 9px;box-shadow:0 0 12px var(--red)}
 .ff .lockmsg{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink2);font-size:.8em;text-align:center;padding:0 10px}
 .ff .lockmsg svg{width:28px;height:28px;color:var(--g3)}
 .ff .tapme{position:absolute;top:34px;right:8px;z-index:3;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.55);border:1px solid rgba(231,194,122,.4);display:flex;align-items:center;justify-content:center;color:var(--g1);animation:breathe 3s ease-in-out infinite}
 .ff .tapme svg{width:15px;height:15px}
 .fb{transform:rotateY(180deg);padding:12px 12px 10px;display:flex;flex-direction:column;
   background:radial-gradient(120% 80% at 50% 0%,rgba(255,59,31,.16),transparent 60%),linear-gradient(160deg,#241008,#0e0404);box-shadow:inset 0 0 0 1px rgba(231,194,122,.4)}
-.fb .hd{font:500 .6em "Reem Kufi",sans-serif;color:var(--g2);display:flex;justify-content:space-between;align-items:center;gap:6px}
-.fb h3{margin:8px 0 0;font-size:1.25em;line-height:1.3;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fb .hd{font:500 .6em Plex,Tahoma,sans-serif;color:var(--g2);display:flex;justify-content:space-between;align-items:center;gap:6px}
+.fb h3{margin:8px 0 0;font-size:1.25em;line-height:1.3;color:var(--g1)}
 .fb .tg{font-size:.78em;color:#ff9b80;margin-bottom:6px}
 .fb .pc{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:.82em;color:var(--g1)}
 .fb .pc .gl{font-size:1.9em;line-height:1;color:var(--g1);font-family:"Noto Sans Symbols 2","Segoe UI Symbol",serif}
@@ -289,16 +289,16 @@ textarea{width:100%;min-height:120px;border-radius:14px;padding:12px;font:16px/1
 .fb .row.lk{grid-template-columns:auto 1fr}.fb .row.lk small{grid-column:1/-1;color:var(--dim);font-size:.85em}
 .fb .row .redact{height:9px;display:block;align-self:center;border-radius:3px;background:rgba(231,194,122,.18)}
 .fb .mrz{font:500 .5em monospace;letter-spacing:1.5px;color:rgba(231,194,122,.45);direction:ltr;text-align:left;white-space:nowrap;overflow:hidden;padding-top:6px}
-.fb .stamp{position:absolute;top:44%;left:-8px;transform:rotate(-18deg);border:2px solid rgba(255,59,31,.55);color:rgba(255,59,31,.55);font:700 1.3em "Reem Kufi",sans-serif;padding:0 10px;border-radius:6px;pointer-events:none}
+.fb .stamp{position:absolute;top:44%;left:-8px;transform:rotate(-18deg);border:2px solid rgba(255,59,31,.55);color:rgba(255,59,31,.55);font:700 1.3em Plex,Tahoma,sans-serif;padding:0 10px;border-radius:6px;pointer-events:none}
 .fc.off .fi{transform:none}
 /* legend */
 .legend{margin:0 0 14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.035);padding:10px 14px}
-.legend summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;font:600 1em "Reem Kufi",sans-serif;color:var(--g1)}
+.legend summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;font:600 1em Plex,Tahoma,sans-serif;color:var(--g1)}
 .legend summary::-webkit-details-marker{display:none}
 .legend summary svg{width:20px;height:20px}
 .legend .lg{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px dashed rgba(231,194,122,.15)}
 .legend .lg .gl{font-size:28px;line-height:1;color:var(--g1);text-align:center;font-family:"Noto Sans Symbols 2","Segoe UI Symbol",serif}
-.legend .lg b{color:var(--g2);font-family:"Reem Kufi",sans-serif}.legend .lg p{margin:2px 0;font-size:.85em;color:var(--ink2)}
+.legend .lg b{color:var(--g2);font-family:Plex,Tahoma,sans-serif}.legend .lg p{margin:2px 0;font-size:.85em;color:var(--ink2)}
 .legend .who{display:flex;flex-wrap:wrap;gap:5px}.legend .who em{font-style:normal;font-size:.75em;padding:1px 9px;border-radius:20px;background:rgba(255,59,31,.14);border:1px solid var(--line2);color:#ffb7a5}
 
 /* ===== black folder ===== */
@@ -313,7 +313,7 @@ textarea{width:100%;min-height:120px;border-radius:14px;padding:12px;font:16px/1
 .folder .fcover:before{content:"";position:absolute;inset:10px;border-radius:4px 12px 12px 4px;border:1px solid rgba(231,194,122,.22);pointer-events:none}
 .folder .fcover:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.015) 0 2px,transparent 2px 5px);pointer-events:none}
 .folder .emb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(231,194,122,.16);pointer-events:none}.folder .emb svg{width:92%}
-.folder h2{position:relative;font-family:"Reem Kufi",sans-serif;font-size:1.9em;margin:0 0 6px;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.folder h2{position:relative;font-family:Plex,Tahoma,sans-serif;font-size:1.9em;margin:0 0 6px;color:var(--g1)}
 .folder .seal{position:relative;width:84px;height:84px;margin:6px auto;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#ffd6c8;
   background:radial-gradient(circle at 35% 30%,#ff5a3c,#a3170c 55%,#5e0b05);box-shadow:0 6px 18px rgba(255,59,31,.45),inset 0 -6px 10px rgba(0,0,0,.35),inset 0 4px 8px rgba(255,200,180,.35)}
 .folder .seal svg{width:34px;height:34px}
@@ -329,10 +329,10 @@ textarea{width:100%;min-height:120px;border-radius:14px;padding:12px;font:16px/1
 .pile{display:flex;flex-direction:column;gap:14px;align-items:center;padding-bottom:24px}
 .paper{position:relative;width:min(100%,460px);border-radius:3px;padding:20px 18px 18px;color:#2a1a10;text-align:right;
   background:linear-gradient(180deg,#f4e9cf,#e8d9b6);box-shadow:0 10px 24px rgba(0,0,0,.55),inset 0 0 40px rgba(120,80,30,.15);transform:rotate(var(--rot,0deg))}
-.paper h3{margin:0 0 8px;font:700 1.25em "Reem Kufi",sans-serif;color:#5b1409}
+.paper h3{margin:0 0 8px;font:700 1.25em Plex,Tahoma,sans-serif;color:#5b1409}
 .paper p{margin:0;font-size:.95em;line-height:1.9;color:#2a1a10}
-.paper .pn{position:absolute;top:8px;left:12px;font:500 .65em "Reem Kufi",sans-serif;color:#8a6a40}
-.paper .stamp2{position:absolute;bottom:10px;left:12px;transform:rotate(-10deg);border:2px solid rgba(170,20,10,.55);color:rgba(170,20,10,.55);font:700 .95em "Reem Kufi",sans-serif;padding:0 8px;border-radius:4px}
+.paper .pn{position:absolute;top:8px;left:12px;font:500 .65em Plex,Tahoma,sans-serif;color:#8a6a40}
+.paper .stamp2{position:absolute;bottom:10px;left:12px;transform:rotate(-10deg);border:2px solid rgba(170,20,10,.55);color:rgba(170,20,10,.55);font:700 .95em Plex,Tahoma,sans-serif;padding:0 8px;border-radius:4px}
 .paper .bt div{background:rgba(90,50,20,.07);border-color:rgba(90,50,20,.2)}.paper .bt b{color:#7a2a12}.paper .bt .hot{background:rgba(170,20,10,.12)}.paper .bt .hot b{color:#b4180c}.paper .bt span{color:#2a1a10}
 .paper .counter div{background:rgba(90,50,20,.07);border-color:rgba(90,50,20,.2)}.paper .counter b{color:#7a2a12}.paper .counter span{color:#4a3520}
 .paper textarea{width:100%;min-height:110px;margin:8px 0;border-radius:6px;border:1px dashed rgba(90,50,20,.4);background:rgba(255,255,255,.4);color:#2a1a10;padding:8px;font:inherit}
@@ -359,17 +359,17 @@ textarea{width:100%;min-height:120px;border-radius:14px;padding:12px;font:16px/1
 .paper.med .clip{position:absolute;top:-8px;left:22px;width:16px;height:34px;border:3px solid #9aa3a8;border-radius:8px;border-bottom-color:transparent;transform:rotate(4deg)}
 .paper.med .mhd{display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:2px solid #2f6f86;color:#2f6f86}
 .paper.med .mhd svg{width:28px;height:28px;flex:none}
-.paper.med .mhd b{display:block;font:700 1em "Reem Kufi",sans-serif;letter-spacing:.3px}
+.paper.med .mhd b{display:block;font:700 1em Plex,Tahoma,sans-serif;}
 .paper.med .mhd small{font-size:.7em;color:#5a6e72}
-.paper.med h3{font:700 1.5em "Reem Kufi",sans-serif;color:#17303a;margin:10px 0 6px;border:0}
+.paper.med h3{font:700 1.5em Plex,Tahoma,sans-serif;color:#17303a;margin:10px 0 6px;border:0}
 .paper.med .mr{display:grid;grid-template-columns:96px 1fr;gap:8px;padding:4px 0;border-bottom:1px solid rgba(40,90,110,.25);font-size:.88em}
 .paper.med .mr span{color:#5a6e72}.paper.med .mr b{font-weight:600;color:#1d2b2a}
-.paper.med .mh{margin-top:10px;font:600 .8em "Reem Kufi",sans-serif;color:#2f6f86;letter-spacing:.5px}
-.paper.med .nt{margin:4px 0;font-size:.98em;line-height:1.9;color:#14202a;font-family:"Noto Naskh Arabic",serif}
+.paper.med .mh{margin-top:10px;font:600 .8em Plex,Tahoma,sans-serif;color:#2f6f86;letter-spacing:.5px}
+.paper.med .nt{margin:4px 0;font-size:.98em;line-height:1.9;color:#14202a;font-family:Plex,Tahoma,sans-serif}
 .paper.med .mq{margin-top:10px;padding:8px 10px;border-right:3px solid #a3170c;background:rgba(163,23,12,.06);font-size:.95em;line-height:1.8;color:#6b0f08}
 .paper.med .mbar{display:flex;gap:2px;height:26px;margin-top:14px;direction:ltr;opacity:.75}.paper.med .mbar i{display:block;background:#1d2b2a;height:100%}
-.paper.med .mstamp{position:absolute;bottom:34px;left:14px;transform:rotate(-12deg);border:2px solid rgba(170,20,10,.5);color:rgba(170,20,10,.5);font:700 1em "Reem Kufi",sans-serif;padding:0 8px;border-radius:4px}
-.paper.med .fu{margin:12px 0 0;font:700 1.4em "Reem Kufi",sans-serif;text-align:center;color:#17303a}.paper.med .fu.s{font-size:1.1em;color:#a3170c;margin-top:4px}
+.paper.med .mstamp{position:absolute;bottom:34px;left:14px;transform:rotate(-12deg);border:2px solid rgba(170,20,10,.5);color:rgba(170,20,10,.5);font:700 1em Plex,Tahoma,sans-serif;padding:0 8px;border-radius:4px}
+.paper.med .fu{margin:12px 0 0;font:700 1.4em Plex,Tahoma,sans-serif;text-align:center;color:#17303a}.paper.med .fu.s{font-size:1.1em;color:#a3170c;margin-top:4px}
 .paper.med.fin .mr{display:none}
 /* realistic ID card */
 .ff,.fb{border-radius:12px;box-shadow:0 10px 22px rgba(0,0,0,.6),inset 0 0 0 1.5px rgba(255,255,255,.14)}
@@ -383,3 +383,39 @@ textarea{width:100%;min-height:120px;border-radius:14px;padding:12px;font:16px/1
 .fb:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:12px;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.1) 46%,transparent 58%)}
 .fb .chip{width:30px;height:22px;border-radius:4px;background:repeating-linear-gradient(90deg,#d9b25f 0 3px,#a07a2c 3px 4px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
 .holo{bottom:auto;top:66px;right:10px;width:26px;height:26px}
+
+/* ===== الهوية الجديدة، مطابقة للصفحة الرئيسية ===== */
+@font-face{font-family:Katibeh;src:url(fonts/Katibeh-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexSansArabic-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexSansArabic-Medium.woff2) format("woff2");font-weight:500 700;font-display:swap}
+:root{color-scheme:dark;--bg:#0b0303;--panel:#1a0604;--panel2:#260805;--line:#e0b66f33;--line2:#e0b66f66;--ink:#f3e6d3;--ink2:#cdb7a2;--dim:#a88d78;--g1:#f8eccf;--g2:#e0b66f;--g3:#a8773a;--red:#ff5a1f;--red2:#8e1206;--r:3px}
+body{line-height:1.9}
+.backdrop{position:fixed;inset:0;z-index:-3;background:#0b0303 url(img/world-s.jpg) 23% 100%/auto 100%}
+.veil{background:linear-gradient(#0b0303f5,#0b0303d9 45%,#0b0303ad)}
+h2.sh{font:400 3.3em/1.2 Katibeh,serif;margin-top:16px}
+.sub{font-size:1em}
+.top{background:#0b0303f2;backdrop-filter:none;-webkit-backdrop-filter:none}
+.thumb img{border-radius:2px}.ttl b{font:400 1.65em/1.15 Katibeh,serif}.ttl span{font-size:.82em}
+.ib,.x{border-radius:3px}.ring span{font-size:12px}.ring #ringBar{filter:none}
+.hero{border-radius:3px;box-shadow:0 24px 50px #000c;max-height:none}
+.muzzle,.spark{left:77.9%;top:29.9%}
+.heroTxt h3{font:400 2.9em/1.15 Katibeh,serif}.heroTxt .k{font-size:.92em;color:var(--g2)}.heroTxt p{font-size:1em}
+.hero:after{background:linear-gradient(0deg,#0b0303f7 8%,#0b030399 42%,transparent 72%)}
+.chi{backdrop-filter:none}.chi h4{font:400 1.75em/1.3 Katibeh,serif;color:var(--g1)}.chi .no{font-size:.86em;color:var(--g2)}.chi p{font-size:.95em}
+.chi.now{background:#5e0e05;box-shadow:none;border-color:#ff5a1f88}.chi.lock{background:#120403}
+.heat i{border-radius:0}.redact{background:#2b0d08;border-radius:0;animation:none}
+.btn,.fab{border-radius:3px;background:var(--g2);color:#1c0803;box-shadow:none}.btn:hover,.fab:hover{background:var(--g1)}
+.btn.ghost{background:none;box-shadow:inset 0 0 0 1px var(--line2);border:0;color:var(--g1)}.btn.red{background:var(--red2);color:var(--g1)}
+.fab{height:56px;box-shadow:0 14px 34px #000c}
+.tabs{background:#0b0303f5;backdrop-filter:none;-webkit-backdrop-filter:none}.tabs button{font-size:.8em}.tabs button.act:after{border-radius:0;box-shadow:none;width:34px}.tabs button.act svg{filter:none}
+.sheet{border-radius:4px 4px 0 0;background:#1a0604}.ov{backdrop-filter:none;-webkit-backdrop-filter:none;background:#050101d9}
+.unlock h3,.sheet h3.gold{font:400 2.5em/1.25 Katibeh,serif!important;color:var(--g1)}
+.unlock .big{font:400 6em/1 Katibeh,serif}
+.picker button{border-radius:3px!important}
+.seal{background:radial-gradient(circle at 36% 30%,#e5412a,#a51509 55%,#560703);color:#5d0803}
+.folder h2{font:400 3em/1.2 Katibeh,serif}
+.fc .fi,.fc .ff,.fc .fb{border-radius:4px!important}
+.ff .bot b{font:400 1.9em/1.15 Katibeh,serif}.fb h3{font:400 2.1em/1.1 Katibeh,serif}
+.counter div{border-radius:3px}.counter b{font:400 2.4em/1.1 Katibeh,serif}.counter span{font-size:.86em}
+.paper.med h3{font:400 2.3em/1.2 Katibeh,serif}.paper.med .mhd b{font-weight:500}
+footer{font-size:.88em}

@@ -3,77 +3,125 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070202">
-<title>سلسلة الخَدَرْنَق · محمد علي زيدان</title>
-<meta name="description" content="سلسلة روايات تشويق عربية لمحمد علي زيدان. الجزء الأول: خلف عيون العنكبوت.">
-<meta property="og:title" content="سلسلة الخَدَرْنَق">
-<meta property="og:description" content="ادخل الشبكة. الجزء الأول: خلف عيون العنكبوت.">
-<meta property="og:image" content="img/og.jpg">
-<link rel="icon" href="img/cover-s.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
-<style>
-:root{--g1:#fbe3a6;--g2:#e7c27a;--g3:#c9974a;--g4:#7a5226;--red:#ff3b1f;--ink:#f3e9dc;--dim:#b9a79a}
-*{box-sizing:border-box;margin:0}
-html,body{height:100%;background:#070202;color:var(--ink);font-family:"Noto Naskh Arabic",serif;overflow-x:hidden}
-canvas#bg{position:fixed;inset:0;width:100%;height:100%;display:block}
-.veil{position:fixed;inset:0;pointer-events:none;background:
- radial-gradient(120% 70% at 50% 0%,rgba(0,0,0,.55),transparent 60%),
- linear-gradient(0deg,rgba(5,1,1,.92) 0%,rgba(5,1,1,.55) 30%,transparent 55%);}
-.grain{position:fixed;inset:-50%;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(4) infinite}
-@keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
-main{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:calc(28px + env(safe-area-inset-top)) 22px calc(26px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;pointer-events:none}
-main a,main button{pointer-events:auto}
-.top{text-align:center}
-.kicker{font-family:"Reem Kufi",sans-serif;font-size:15px;color:var(--g2);letter-spacing:.5px;opacity:0;animation:up 1s .3s forwards}
-h1{font-family:"Noto Naskh Arabic",serif;font-weight:700;font-size:clamp(56px,16vw,92px);line-height:1.25;padding:.32em .1em .12em;margin-top:-6px;
- background:linear-gradient(180deg,var(--g1) 10%,var(--g2) 45%,var(--g3) 70%,var(--g4));-webkit-background-clip:text;background-clip:text;color:transparent;
- filter:drop-shadow(0 4px 18px rgba(255,80,30,.35));opacity:0;animation:up 1.2s .5s forwards}
-.line{font-size:19px;line-height:1.8;margin-top:6px;color:var(--ink);text-shadow:0 2px 12px #000;opacity:0;animation:up 1s 1s forwards}
-.line b{color:var(--red);font-weight:700}
-.bottom{display:flex;flex-direction:column;gap:14px;opacity:0;animation:up 1s 1.4s forwards}
-.cta{display:flex;align-items:center;justify-content:center;gap:10px;height:58px;border-radius:16px;text-decoration:none;font:700 19px "Noto Naskh Arabic",serif;color:#1a0703;
- background:linear-gradient(180deg,var(--g1),var(--g2) 50%,var(--g3));box-shadow:0 10px 30px rgba(255,70,30,.35),inset 0 1px 0 #fff8;position:relative;overflow:hidden}
-.cta:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);transform:translateX(120%);animation:shine 3.5s 2.5s infinite}
-@keyframes shine{0%{transform:translateX(120%)}40%,100%{transform:translateX(-120%)}}
-.part{display:flex;gap:14px;align-items:center;padding:12px;border-radius:18px;text-decoration:none;color:var(--ink);
- background:linear-gradient(135deg,rgba(40,8,6,.72),rgba(10,3,3,.72));border:1px solid rgba(231,194,122,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
- box-shadow:0 18px 40px rgba(0,0,0,.6)}
-.part img{width:78px;border-radius:8px;box-shadow:0 8px 20px #000,0 0 0 1px rgba(231,194,122,.25);transform:perspective(400px) rotateY(-14deg)}
-.part .n{font-family:"Reem Kufi",sans-serif;font-size:13px;color:var(--red)}
-.part h2{font-family:"Aref Ruqaa",serif;font-size:25px;line-height:1.3;color:var(--g1)}
-.part p{font-size:14px;color:var(--dim)}
-.part .go{margin-inline-start:auto;font-size:24px;color:var(--g2)}
-.hint{text-align:center;font-size:12px;color:#8a776c}
-@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
-</style>
+<title>سلسلة الخدرنق</title>
+<meta name="theme-color" content="#0b0303">
+<meta name="description" content="سلسلة روايات تشويق عربية لمحمد علي زيدان. الجزء الأوّل: خلف عيون العنكبوت.">
+<meta property="og:title" content="سلسلة الخدرنق">
+<meta property="og:description" content="كلّ خيطٍ يقود إلى عين. الجزء الأوّل: خلف عيون العنكبوت.">
+<meta property="og:image" content="https://mz20-code.github.io/khadarnaq/img/world-s.jpg">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/Katibeh-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/world.webp" as="image">
+<link rel="stylesheet" href="site.css?v=c1">
+<script>document.documentElement.classList.add("wait")</script>
 </head>
 <body>
-<canvas id="bg" aria-hidden="true"></canvas>
-<div class="veil"></div><div class="grain"></div>
+<a class="skip" href="#word">تجاوز المشهد</a>
+
+<header id="nav">
+  <a class="logo" href="#stage" aria-label="سلسلة الخدرنق، أعلى الصفحة">الخَدَرْنَق</a>
+  <nav aria-label="أقسام الموقع"><a href="#word">الاسم</a><a href="#book">الرواية</a><a href="#faces">الوجوه</a><a href="#author">الكاتب</a></nav>
+  <a class="pill" href="part1.html">رفيق القارئ</a>
+  <button id="mb" aria-label="فتح القائمة" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+<div id="menu"><a href="#word">الاسم</a><a href="#book">الرواية</a><a href="#faces">الوجوه</a><a href="#author">الكاتب</a><a href="part1.html">رفيق القارئ</a></div>
+
+<div id="thread" aria-hidden="true"><svg viewBox="0 0 60 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M26 27 15 17 11 4M25 31 10 27 3 14M25 35 10 38 3 52M27 39 17 48 15 62M34 27 45 17 49 4M35 31 50 27 57 14M35 35 50 38 57 52M33 39 43 48 45 62"/></g><ellipse cx="30" cy="22" rx="10" ry="13" fill="currentColor"/><ellipse cx="30" cy="37" rx="7" ry="7.5" fill="currentColor"/></svg></div>
+
 <main>
-  <div class="top">
-    <div class="kicker">سلسلة</div>
-    <h1>الخَدَرْنَق</h1>
-    <p class="line">كلّ خيطٍ يقود إلى عين.<br>وكلّ عينٍ تعرف عنك <b>أكثر ممّا تظنّ</b>.</p>
+<section id="stage">
+  <div class="pin">
+    <img class="fall" src="img/world-s.jpg" alt="">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="veil"></div>
+    <div class="hero" data-in="-1" data-out=".62">
+      <h1><img src="img/title.webp" width="1238" height="544" alt="خَلْفَ عُيُونِ العَنْكَبُوت"></h1>
+      <p class="sub">الجزء الأوّل من سلسلة الخَدَرْنَق</p>
+      <p class="by">محمد علي زيدان</p>
+      <p class="down">انزل مع الخيط</p>
+    </div>
+    <p class="say hi" data-in="1.0" data-out="1.85">كلّ خيطٍ يقود إلى عين.</p>
+    <p class="say hi" data-in="1.95" data-out="2.75">وكلّ عينٍ تعرف عنك أكثر ممّا تظنّ.</p>
+    <div class="say low" data-in="4.0" data-out="5.0"><p>إنّها تنظر إليك.</p><small class="m">حرّك المؤشّر، وستتبعك.</small><small class="t">مرّر إصبعك، وستتبعك.</small></div>
   </div>
-  <div class="bottom">
-    <a class="cta" href="part1.html">ابدأ القراءة</a>
-    <a class="part" href="part1.html">
-      <img src="img/cover-s.jpg" alt="غلاف خلف عيون العنكبوت">
-      <div><div class="n">الجزء الأوّل</div><h2>خلف عيون العنكبوت</h2><p id="p1s">محمد علي زيدان</p></div>
-      <span class="go">‹</span>
-    </a>
-    <div class="hint">اسحب لتدوير الرقعة · المس قطعةً لتقفز</div>
+</section>
+
+<section id="word">
+  <div class="wrap">
+    <p class="q">كلمةٌ عربيةٌ قديمة، كاد الناس ينسونها.</p>
+    <h2>الخَدَرْنَق</h2>
+    <button id="reveal" class="btn dark" aria-expanded="false" aria-controls="mean">اكشف المعنى</button>
+    <div id="mean" tabindex="-1">
+      <p><span>ذَكَرُ العناكب.</span> <span>وقيل: العنكبوتُ الضخمة.</span></p>
+      <cite>لسان العرب، ابن منظور</cite>
+    </div>
   </div>
+</section>
+
+<section id="book">
+  <div class="scene"><div id="bk"><img class="front" src="img/cover.webp" width="1000" height="1500" alt="غلاف رواية «خلف عيون العنكبوت»"><i class="pages"></i><i class="back"></i></div><i class="shade"></i></div>
+  <div class="txt">
+    <h2>خلف عيون العنكبوت</h2>
+    <p class="lead">رواية تشويقٍ عربية. لن نخبرك هنا عمّا تدور، فالأفضل أن تدخلها وأنت لا تعرف شيئًا.</p>
+    <dl>
+      <div><dt>السلسلة</dt><dd>الخدرنق، الجزء الأوّل</dd></div>
+      <div><dt>الصفحات</dt><dd>٢٩٥ صفحة</dd></div>
+      <div><dt>القياس</dt><dd>١٤ × ٢١ سم</dd></div>
+      <div><dt>الحال</dt><dd>قريبًا</dd></div>
+    </dl>
+    <a class="btn gold" href="https://www.instagram.com/mohammad_zaidan_20/" target="_blank" rel="noopener">تابِع موعد الصدور</a>
+  </div>
+</section>
+
+<section id="faces">
+  <div class="wrap head"><h2>اثنا عشر وجهًا</h2><p>مرّر الضوء عليهم. لن تعرف هنا سوى أسمائهم.</p>
+    <div class="arr"><button id="fp" aria-label="الوجه السابق">›</button><button id="fn" aria-label="الوجه التالي">‹</button></div></div>
+  <ul id="row" tabindex="0" aria-label="وجوه الشخصيات"></ul>
+</section>
+
+<section id="comp">
+  <div class="wrap two">
+    <div>
+      <h2>رفيق القارئ</h2>
+      <p class="lead">صفحةٌ تُرافق الكتاب. تُنهي فصلًا، فينكسر ختم: بطاقةٌ تُفتح، أو سطرٌ كان مطموسًا يظهر. لا شيء يُكشف قبل وقته.</p>
+      <div id="knots" aria-hidden="true"></div>
+      <p class="cap">تمهيدٌ و٢٧ فصلًا، وفي النهاية ملفٌّ أسود.</p>
+      <a class="btn gold" href="part1.html" data-cont>افتح رفيق القارئ</a>
+    </div>
+    <div class="dw">
+      <div id="demo">
+        <div class="ph"></div>
+        <div class="ln"><span>الاسم</span><b><i style="width:58%"></i><em>تعرفه حين تقرأ</em></b></div>
+        <div class="ln"><span>المهنة</span><b><i style="width:78%"></i><em>تعرفها حين تقرأ</em></b></div>
+        <div class="ln"><span>السرّ</span><b><i style="width:92%"></i><em>لن يخبرك به أحد</em></b></div>
+        <svg class="wax" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="wx" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#e5412a"/><stop offset=".55" stop-color="#a51509"/><stop offset="1" stop-color="#560703"/></radialGradient></defs>
+          <g class="wa"><path d="M60 5C40 2 28 11 21 21 7 27 5 43 7 58 1 74 13 87 24 95c8 13 23 19 36 18l-7-26 10-14-11-17 9-16-8-17z" fill="url(#wx)"/></g>
+          <g class="wb"><path d="M60 5c17-3 32 5 39 17 14 9 15 24 13 39 3 16-6 28-18 35-8 12-21 18-34 17l-7-26 10-14-11-17 9-16-8-17z" fill="url(#wx)"/></g>
+          <g class="wm" fill="none" stroke="#5d0803" stroke-width="2.6" stroke-linecap="round"><path d="M57 55 44 45 40 30M56 60 41 57 32 45M56 65 41 68 33 80M58 70 47 79 45 93M63 55 76 45 80 30M64 60 79 57 88 45M64 65 79 68 87 80M62 70 73 79 75 93"/><ellipse cx="60" cy="54" rx="7" ry="9" fill="#5d0803"/><ellipse cx="60" cy="67" rx="5" ry="6" fill="#5d0803"/></g></svg>
+      </div>
+      <p id="dm" aria-live="polite">مختومة إلى أن تقرأ.</p>
+      <button id="brk" class="btn line">اكسر الختم</button>
+    </div>
+  </div>
+</section>
+
+<section id="author">
+  <div class="wrap">
+    <h2>محمد علي زيدان</h2>
+    <p class="lead">كاتبُ رواياتِ تشويقٍ من قضاء صور في لبنان. «خلف عيون العنكبوت» روايته الأولى، وبها تبدأ سلسلة الخدرنق.</p>
+  </div>
+</section>
+
+<section id="end">
+  <div class="wrap">
+    <h2>تابِع الخيط</h2>
+    <p>أخبار الرواية وموعد صدورها تُعلَن أوّلًا على إنستغرام.</p>
+    <a class="handle" dir="ltr" href="https://www.instagram.com/mohammad_zaidan_20/" target="_blank" rel="noopener">@mohammad_zaidan_20</a>
+    <div class="acts"><a class="btn gold" href="https://www.instagram.com/mohammad_zaidan_20/" target="_blank" rel="noopener">تابِع الحساب</a><button id="copy" class="btn line">انسخ اسم الحساب</button></div>
+  </div>
+  <footer><span>سلسلة الخَدَرْنَق</span><span>© ٢٠٢٦ محمد علي زيدان. جميع الحقوق محفوظة.</span></footer>
+</section>
 </main>
-<script type="module">
-import {startScene} from "./scene.js?v=b14";
-try{startScene(document.getElementById("bg"),{home:true})}catch(e){document.getElementById("bg").style.background="radial-gradient(80% 40% at 50% 60%,#8a1a0c,#070202 70%)"}
-</script>
-<script>
-try{var s=JSON.parse(localStorage.getItem("khd-part1")||"null");if(s&&s.r>=0){var A="٠١٢٣٤٥٦٧٨٩",n=function(x){return String(x).replace(/[0-9]/g,function(d){return A[d]})};document.getElementById("p1s").textContent=s.r>=27?"أنهيته · الملفّ الأسود ينتظرك":(s.r===0?"أنهيت التمهيد · تابع":"أنهيت الفصل "+n(s.r)+" · تابع")}}catch(e){}
-</script>
+<script type="module" src="main.js?v=c1"></script>
 </body>
 </html>

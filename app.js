@@ -16,6 +16,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 /* ---------- helpers ---------- */
 var AR="٠١٢٣٤٥٦٧٨٩";
 function n2a(n){return String(n).replace(/[0-9]/g,function(d){return AR[d]})}
+function unit(n,one,two,few,many){var m=n%100;return n===1?one:n===2?two:m>=3&&m<=10?few:many}
 function chLabel(i){return i===0?"التمهيد":"الفصل "+n2a(i)}
 function $(s,r){return(r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
@@ -45,7 +46,7 @@ function updateFab(){var t=(location.hash||"#ch").slice(1);$("#fab").classList.t
 /* ---------- chapters ---------- */
 function renderChapters(){
   var next=S.r+1,hT=$("#heroTxt");
-  if(S.r<0)hT.innerHTML='<span class="k">قبل أن تفتح الكتاب</span><h3>ادخل الشبكة</h3><p>كلّما أنهيت فصلًا، اضغط الزرّ في الأسفل، فتنفتح لك بطاقات الشخصيات والملفّات والأسئلة. لا شيء يُكشف قبل وقته.</p>';
+  if(S.r<0)hT.innerHTML='<span class="k">قبل أن تفتح الكتاب</span><h3>ادخل الشبكة</h3><p>كلّما أنهيت فصلًا، اضغط الزرّ في الأسفل، فتنفتح لك بطاقات الشخصيات واحدةً بعد أخرى. لا شيء يُكشف قبل وقته.</p>';
   else if(S.r>=LAST)hT.innerHTML='<span class="k">آخر صفحة</span><h3>الملفّ الأسود ينتظرك</h3><p>افتحه من الزرّ الأخير في الأسفل.</p>';
   else hT.innerHTML='<span class="k">تقرأ الآن · '+chLabel(next)+'</span><h3>'+esc(D.ch[next].t)+'</h3><p>'+esc(D.ch[next].l)+'</p>';
   var h='<div class="tlc">';
@@ -90,7 +91,7 @@ function renderPeople(){
   });
   $("#pGrid").innerHTML=h;
   $$("#pGrid .fc:not(.off)").forEach(function(el){el.onclick=function(){buzz(10);el.classList.toggle("flip")}});
-  $("#pSub").textContent=open?("فُتحت "+n2a(open)+" بطاقة من "+n2a(D.p.length)+". المس البطاقة لتقلبها."):"تنفتح البطاقات واحدة بعد أخرى مع القراءة.";
+  $("#pSub").textContent=open?("عدد البطاقات المفتوحة: "+n2a(open)+" من "+n2a(D.p.length)+". المس البطاقة لتقلبها."):"تنفتح البطاقات واحدة بعد أخرى مع القراءة.";
   observe();
 }
 /* 3D tilt on touch / mouse */
@@ -127,7 +128,7 @@ function folderHTML(state,sub){
 function renderBlack(){
   var el=$("#blackBox");
   if(S.r<LAST){var left=LAST-S.r;
-    el.innerHTML=folderHTML("lock",'<p class="fp">مختومٌ بالشمع الأحمر. لا يُفتح إلّا بعد الصفحة الأخيرة.</p><div class="counter"><div><b>'+n2a(left)+'</b><span>فصول متبقّية</span></div><div><b>'+n2a(days(S.start))+'</b><span>يومًا في الشبكة</span></div></div>');return}
+    el.innerHTML=folderHTML("lock",'<p class="fp">مختومٌ بالشمع الأحمر. لا يُفتح إلّا بعد الصفحة الأخيرة.</p><div class="counter"><div><b>'+n2a(left)+'</b><span>'+unit(left,"فصل متبقٍّ","فصلان متبقّيان","فصول متبقّية","فصلًا متبقّيًا")+'</span></div><div><b>'+n2a(days(S.start))+'</b><span>'+unit(days(S.start),"يوم","يومان","أيّام","يومًا")+' في الشبكة</span></div></div>');return}
   if(!S.opened){
     el.innerHTML=folderHTML("sealed",'<p class="fp">أنهيت الجزء الأوّل. المس الختم لتكسره.</p>');
     $("#folder").onclick=function(){buzz([20,30,60]);S.opened=1;S.bfDrawn=0;if(!S.done)S.done=Date.now();save();shot();renderBlack()};return}
@@ -206,7 +207,7 @@ function picker(title,note,cb,closable){
 }
 function gate(){
   sheet('<div class="unlock"><div class="seal" style="width:84px;height:84px;font-size:34px;margin:4px auto 10px">'+ico("web")+'</div><h3 class="gold" style="font-size:1.6em">مرحبًا بك في الشبكة</h3>'+
-  '<p>هذه الصفحة رفيقة الكتاب لا بديلته. كلّما أنهيت فصلًا ضغطت «أنهيت»، فتنفتح لك بطاقات الشخصيات بقدر ما قرأت. لا حرف يُكشف قبل وقته.</p>'+
+  '<p>هذه الصفحة ترافق الكتاب ولا تحلّ محلّه. كلّما أنهيت فصلًا فاضغط «أنهيتُ»، فتنفتح لك بطاقات الشخصيات بقدر ما قرأت. لا حرف يُكشف قبل وقته.</p>'+
   '<p class="muted small">وفي الصفحة الأخيرة، ملفٌّ أسود مختوم ينتظرك.</p><button class="btn" id="gGo" style="width:100%">أين وصلت؟</button></div>');
   $("#gGo").onclick=function(){picker("أين وصلت في الكتاب؟","اختر آخر ما أنهيته. يمكنك تغييره لاحقًا من الإعدادات.",function(n){S.start=Date.now();setReached(n,n<=0)})};
 }
