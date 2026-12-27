@@ -419,3 +419,9 @@ h2.sh{font:400 3.3em/1.2 Katibeh,serif;margin-top:16px}
 .counter div{border-radius:3px}.counter b{font:400 2.4em/1.1 Katibeh,serif}.counter span{font-size:.86em}
 .paper.med h3{font:400 2.3em/1.2 Katibeh,serif}.paper.med .mhd b{font-weight:500}
 footer{font-size:.88em}
+/* ظهر البطاقة: كلّ الأسطر ظاهرة على الهاتف */
+.fc{aspect-ratio:4/6.1}
+.fb{padding:10px 12px 8px}.fb .hd span{white-space:nowrap;font-size:.92em}.fb .chip{width:22px;height:16px;flex:none}
+.fb h3{font-size:1.65em;margin-top:4px;line-height:1.05}.fb .tg{margin-bottom:0;line-height:1.5}
+.fb .rows{margin-top:3px;line-height:1.4}.fb .row{padding:3px 0;gap:0}.fb .row:last-child{border:0}
+.fb .mrz{margin-top:auto}

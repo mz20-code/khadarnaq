@@ -66,24 +66,28 @@ var ROLE={"الملك":["king","♚","القلب الذي تدور حوله ال
 function roleOf(p){var k=Object.keys(ROLE).filter(function(r){return p.indexOf(r)===0})[0];return k?{k:k,g:ROLE[k][1],t:ROLE[k][2]}:null}
 function sideOf(p){return p.indexOf("الأبيض")>-1?"w":p.indexOf("الأسود")>-1?"b":""}
 function glyph(p){var r=roleOf(p);if(!r)return "";var w={"♚":"♔","♛":"♕","♜":"♖","♝":"♗","♞":"♘","♟":"♙"};return (sideOf(p)==="w"?w[r.g]:r.g)+"︎"}
+/* r[3] و g2: قيمة أحدث تحلّ محلّ الأولى بعد فصلها، [الفصل، النصّ] */
+function rowAts(c,r){var a=[r[2]==null?c.at:r[2]];if(r[3])a.push(r[3][0]);return a}
+function cardAts(c){return c.idn.reduce(function(a,r){return a.concat(rowAts(c,r))},c.g2?[c.g2[0]]:[])}
+function tagOf(c){return c.g2&&S.r>=c.g2[0]?c.g2[1]:c.g}
 function firstName(c){return c.n.split("،")[0]}
 function renderPeople(){
   var h="",open=0;
   D.p.forEach(function(c,i){
     var on=S.r>=c.at;if(on)open++;
-    var fresh=on&&(isNew(c.at)||c.idn.some(function(r){return isNew(r[2]==null?c.at:r[2])}));
+    var fresh=on&&(isNew(c.at)||cardAts(c).some(isNew));
     var blur=S.r<c.clear;
     h+='<div class="fc rv'+(on?"":" off")+'" data-i="'+i+'"><div class="fi">'+
       '<div class="ff'+(blur?" blur":"")+'"><img loading="lazy" src="'+(on?img(c):"img/p/"+c.id+"-b.webp")+'" alt="">'+
       '<div class="top2"><span>بطاقة رقم '+c.no+'</span><i class="chip"></i></div>'+
       (fresh?'<span class="nw">'+(isNew(c.at)?"جديد":"تحديث")+'</span>':'')+
-      (on?'<div class="bot"><b>'+esc(firstName(c))+'</b><small>«'+esc(c.g)+'»</small><div class="mrz">'+mrz(c,1)+'</div></div><span class="tapme">'+ico("flip")+'</span><i class="holo"></i>'
+      (on?'<div class="bot"><b>'+esc(firstName(c))+'</b><small>«'+esc(tagOf(c))+'»</small><div class="mrz">'+mrz(c,1)+'</div></div><span class="tapme">'+ico("flip")+'</span><i class="holo"></i>'
          :'<div class="lockmsg">'+ico("lock")+'<span>'+afterN(c.at)+'</span></div>')+'</div>';
     if(on){
-      var rows=c.idn.filter(function(r){return ["العمر","المهنة","العمل","المدينة"].indexOf(r[0])>-1}).map(function(r){return r[0]==="المدينة"&&r[1].indexOf("،")>-1?[r[0],r[1].split("،")[0],r[2]]:r}).map(function(r){var at=r[2]==null?c.at:r[2];
+      var rows=c.idn.map(function(r){return r[3]&&S.r>=r[3][0]?[r[0],r[3][1],r[3][0]]:r}).filter(function(r){return ["العمر","المهنة","العمل","المدينة"].indexOf(r[0])>-1}).map(function(r){return r[0]==="المدينة"&&r[1].indexOf("،")>-1?[r[0],r[1].split("،")[0],r[2]]:r}).map(function(r){var at=r[2]==null?c.at:r[2];
         return at<=S.r?'<div class="row"><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>':'<div class="row lk"><span>'+esc(r[0])+'</span><i class="redact"></i><small>'+afterN(at)+'</small></div>'}).join("");
       h+='<div class="fb"><div class="hd"><span>سلسلة الخدرنق · بطاقة رقم '+c.no+'</span><i class="chip"></i></div>'+
-        '<h3>'+esc(firstName(c))+'</h3><div class="tg">«'+esc(c.g)+'»</div>'+
+        '<h3>'+esc(firstName(c))+'</h3><div class="tg">«'+esc(tagOf(c))+'»</div>'+
         
         '<div class="rows">'+rows+'</div><div class="mrz">'+mrz(c,1)+'</div><span class="stamp">سرّيّ</span></div>';
     }
@@ -163,7 +167,7 @@ function collectNew(from,to){
   var out=[],faces=[];
   D.p.forEach(function(c){var nm=c.n.split("،")[0];
     if(c.at>from&&c.at<=to){faces.push(c);out.push({k:"people",i:"id",t:"بطاقة جديدة: "+nm})}
-    else if(c.at<=to&&c.idn.some(function(r){var q=r[2]==null?c.at:r[2];return q>from&&q<=to}))out.push({k:"people",i:"id",t:"سطر جديد في بطاقة "+nm});
+    else if(c.at<=to&&cardAts(c).some(function(q){return q>from&&q<=to}))out.push({k:"people",i:"id",t:"سطر جديد في بطاقة "+nm});
     if(c.clear!==c.at&&c.clear>from&&c.clear<=to&&c.at<=from)faces.push(c);
   });
   return {items:out,faces:faces};

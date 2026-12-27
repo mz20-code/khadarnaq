@@ -1,4 +1,4 @@
-import {startStage} from "./stage.js?v=c2";
+import {startStage} from "./stage.js?v=c3";
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
